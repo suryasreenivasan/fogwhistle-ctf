@@ -1,0 +1,6 @@
+# robots.txt for the Fogwhistle Harbor Authority website.
+# Paths start from this website's root: the folder this file is in.
+
+User-agent: *
+Disallow: /harbormaster-private/
+Disallow: /portal/

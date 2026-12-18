@@ -1,0 +1,8 @@
+# Fogwhistle CTF
+# Crawlers are welcome everywhere on this site.
+#
+# Looking for the Harbor Authority's robots.txt? The harbor website lives in
+# its own folder, so its file is harbor/robots.txt.
+
+User-agent: *
+Disallow:

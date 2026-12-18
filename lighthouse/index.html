@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Foghorn control | Fogwhistle Lighthouse</title>
+  <link rel="stylesheet" href="panel.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M13 8h6l2 20H11z' fill='%23fbf7ef'/%3E%3Cpath d='M12.4 14h7.2l.6 5h-8.4z' fill='%23c8443d'/%3E%3Crect x='12' y='4' width='8' height='4' fill='%23ffd166'/%3E%3C/svg%3E">
+</head>
+<body>
+  <div class="ctf-strip">
+    <span>You're exploring the Fogwhistle CTF world. Everything here is fictional.</span>
+    <a href="../">&larr; Back to the challenges</a>
+  </div>
+
+  <main>
+    <div id="panel" class="panel">
+      <h1 class="plate">Fogwhistle Lighthouse &middot; Foghorn control</h1>
+
+      <div class="lamps" aria-label="Status lights">
+        <span class="lamp on"><i></i>LAMP ON</span>
+        <span class="lamp amber"><i></i>FOGHORN AUTO</span>
+        <span class="lamp on"><i></i>BEACON LINK</span>
+        <span class="lamp"><i></i>MANUAL OVERRIDE</span>
+      </div>
+
+      <div class="waves" aria-hidden="true"><span></span><span></span><span></span></div>
+      <p id="screen" class="screen" role="status" aria-live="polite">AWAITING OVERRIDE CODE</p>
+
+      <form id="override" autocomplete="off">
+        <label for="code">MANUAL OVERRIDE CODE</label>
+        <div class="row">
+          <input id="code" name="code" type="text" spellcheck="false" autocapitalize="off" placeholder="enter override code">
+          <button class="big-red" type="submit">Sound the foghorn</button>
+        </div>
+        <label class="options"><input id="sound" type="checkbox" checked> Play the foghorn sound</label>
+      </form>
+
+      <p id="next" class="next" hidden>Override accepted. That code is your flag: <a href="../#c=foghorn-override">submit it on the challenge board</a>.</p>
+    </div>
+
+    <p class="sticky">Ezra's note: the code check is scrambled now, so nobody can read it. You're welcome. :)</p>
+  </main>
+
+  <script src="foghorn.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      var panel = document.getElementById("panel");
+      var screen = document.getElementById("screen");
+      var input = document.getElementById("code");
+      var lamps = document.querySelectorAll(".lamp");
+
+      document.getElementById("override").addEventListener("submit", function (event) {
+        event.preventDefault();
+        var code = input.value.trim();
+        if (!code) return;
+        panel.classList.remove("denied", "engaged");
+        void panel.offsetWidth; // restart the CSS animations
+        if (window.foghornCheck(code)) {
+          panel.classList.add("engaged");
+          lamps[3].classList.add("on");
+          screen.textContent = "OVERRIDE ACCEPTED · FOGHORN ENGAGED";
+          document.getElementById("next").hidden = false;
+          if (document.getElementById("sound").checked) blast();
+        } else {
+          panel.classList.add("denied");
+          screen.textContent = "ACCESS DENIED";
+        }
+      });
+
+      // A synthesized foghorn: two low, slightly detuned saw waves through a low-pass filter.
+      function blast() {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        var ctx = new AC();
+        var now = ctx.currentTime;
+        var out = ctx.createGain();
+        out.gain.setValueAtTime(0.0001, now);
+        out.gain.exponentialRampToValueAtTime(0.22, now + 0.3);
+        out.gain.setValueAtTime(0.22, now + 1.7);
+        out.gain.exponentialRampToValueAtTime(0.0001, now + 2.5);
+        var filter = ctx.createBiquadFilter();
+        filter.type = "lowpass";
+        filter.frequency.value = 420;
+        filter.Q.value = 3;
+        filter.connect(out);
+        out.connect(ctx.destination);
+        [87, 87.6, 130.5].forEach(function (freq, i) {
+          var osc = ctx.createOscillator();
+          var gain = ctx.createGain();
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(freq * 0.96, now);
+          osc.frequency.linearRampToValueAtTime(freq, now + 0.35);
+          gain.gain.value = i === 2 ? 0.25 : 0.55;
+          osc.connect(gain);
+          gain.connect(filter);
+          osc.start(now);
+          osc.stop(now + 2.6);
+        });
+        setTimeout(function () { ctx.close(); }, 3000);
+      }
+    })();
+  </script>
+</body>
+</html>

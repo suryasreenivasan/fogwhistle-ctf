@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Staff portal | Fogwhistle Harbor Authority</title>
+  <link rel="stylesheet" href="../harbor.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M13 8h6l2 20H11z' fill='%23fbf7ef'/%3E%3Cpath d='M12.4 14h7.2l.6 5h-8.4z' fill='%23c8443d'/%3E%3Crect x='12' y='4' width='8' height='4' fill='%23ffd166'/%3E%3C/svg%3E">
+</head>
+<body>
+  <div class="ctf-strip">
+    <span>You're exploring the Fogwhistle CTF world. Everything here is fictional.</span>
+    <a href="../../">&larr; Back to the challenges</a>
+  </div>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="logo" href="../">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="23" fill="#24476f"/>
+          <path d="M20 13h8l3 27H17z" fill="#fbf7ef"/>
+          <path d="M18.9 22h10.2l.8 7H18.1z" fill="#c8443d"/>
+          <rect x="19" y="8" width="10" height="5" rx="1" fill="#ffd166"/>
+          <path d="M18 8h12l-6-4z" fill="#c8443d"/>
+          <path d="M8 41c5-3 9-3 16 0s11 3 16 0" stroke="#7fb6d6" stroke-width="2" fill="none"/>
+        </svg>
+        <span>
+          <span class="logo-name">Fogwhistle Harbor Authority</span>
+          <span class="logo-tag">Staff portal</span>
+        </span>
+      </a>
+      <nav aria-label="Harbor website">
+        <a href="../">Home</a>
+        <a href="../staff.html">Our staff</a>
+        <a href="./" aria-current="page">Staff portal</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="portal-wrap">
+      <div class="panel">
+        <h1>Crew sign-in</h1>
+        <p class="small">For Harbor Authority staff only. Check the duty roster, notices and the vault.</p>
+
+        <p id="already" class="small" hidden>You're already signed in. <a href="dashboard.html">Go to the dashboard &rarr;</a></p>
+
+        <form id="login-form" autocomplete="off">
+          <label for="username">Username</label>
+          <input id="username" name="username" type="text" autocapitalize="off" spellcheck="false" required>
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" required>
+          <button class="btn" type="submit">Sign in</button>
+          <p id="login-error" class="error" role="alert"></p>
+        </form>
+        <p class="small">Forgot your password? Ask Ezra. Do not ask the printer.</p>
+      </div>
+    </div>
+  </main>
+
+  <script src="login.js"></script>
+</body>
+</html>

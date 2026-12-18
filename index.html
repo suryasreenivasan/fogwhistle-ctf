@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fogwhistle CTF: a beginner capture-the-flag</title>
+  <meta name="description" content="A beginner-friendly capture-the-flag set in Fogwhistle, a fictional harbor town. 12 puzzles in web, crypto, forensics and reversing, with hints, a toolbox and a defensive lesson after every solve.">
+  <meta name="theme-color" content="#0a1420">
+  <meta property="og:title" content="Fogwhistle CTF">
+  <meta property="og:description" content="Something is hiding in the fog. A beginner capture-the-flag in a fictional harbor town: 12 puzzles, hints, a built-in toolbox and a lesson after every solve.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://suryasreenivasan.github.io/fogwhistle-ctf/docs/screenshots/board.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Ccircle cx='17' cy='17' r='16' fill='%23132640'/%3E%3Cpath d='M14 11h6l2 17h-10z' fill='%23f2ebdd'/%3E%3Cpath d='M13.2 17.5h7.6l.55 4.5h-8.7z' fill='%23e0514a'/%3E%3Crect x='13.5' y='7' width='7' height='4' rx='1' fill='%23ffd27a'/%3E%3Cpath d='M12.5 7h9l-4.5-3z' fill='%23e0514a'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="visually-hidden" href="#board">Skip to the challenges</a>
+
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="./" aria-label="Fogwhistle CTF home">
+        <svg viewBox="0 0 34 34" aria-hidden="true">
+          <circle cx="17" cy="17" r="16" fill="#132640" stroke="#2e4a69"/>
+          <path d="M14 11h6l2 17h-10z" fill="#f2ebdd"/>
+          <path d="M13.2 17.5h7.6l.55 4.5h-8.7z" fill="#e0514a"/>
+          <rect x="13.5" y="7" width="7" height="4" rx="1" fill="#ffd27a"/>
+          <path d="M12.5 7h9l-4.5-3z" fill="#e0514a"/>
+          <path d="M6 28.5c3.5-2 7-2 11 0s7.5 2 11 0" stroke="#5fd4c4" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">Fogwhistle</span><span class="brand-tag">CTF</span>
+      </a>
+      <nav class="topnav" aria-label="Main">
+        <a href="./" aria-current="page">Challenges</a>
+        <a href="toolbox.html">Toolbox</a>
+        <a href="#how">How to play</a>
+      </nav>
+      <a class="scorepill" href="#progress" aria-label="Your score">
+        <span><strong id="score-top">0</strong> pts</span>
+        <span class="rank" id="rank-top">Landlubber</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <p class="eyebrow">A beginner capture-the-flag</p>
+          <h1>Something is hiding in the <em>fog</em>.</h1>
+          <p class="lead">Fogwhistle is a tiny harbor town that just put everything online: a website, a staff portal, a radio beacon, even the lighthouse's foghorn. The town council has asked you, their brand-new security apprentice, to find every weakness before the winter storms arrive.</p>
+          <p class="lead">Each weakness hides a flag that looks like <code>FLAG{like_this}</code>. Find it, submit it here, and learn how the real world defends against the same trick.</p>
+          <div class="actions">
+            <a class="btn primary" href="#c=under-the-hull">Start with your first flag</a>
+            <a class="btn" href="toolbox.html">Open the Toolbox</a>
+            <a class="btn ghost" href="#how">How to play</a>
+          </div>
+        </div>
+
+        <svg class="hero-art" viewBox="0 0 560 380" role="img" aria-label="A lighthouse on a rocky point at night, its beam sweeping through drifting fog.">
+          <defs>
+            <linearGradient id="h-sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#08121f"/>
+              <stop offset="0.62" stop-color="#14284a"/>
+              <stop offset="1" stop-color="#2b416c"/>
+            </linearGradient>
+            <linearGradient id="h-sea" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#18304f"/>
+              <stop offset="1" stop-color="#07101b"/>
+            </linearGradient>
+            <linearGradient id="h-beam" x1="1" y1="0" x2="0" y2="0">
+              <stop offset="0" stop-color="#ffe3a0" stop-opacity="0.8"/>
+              <stop offset="0.6" stop-color="#ffe3a0" stop-opacity="0.18"/>
+              <stop offset="1" stop-color="#ffe3a0" stop-opacity="0"/>
+            </linearGradient>
+            <radialGradient id="h-glow">
+              <stop offset="0" stop-color="#fff0c4" stop-opacity="1"/>
+              <stop offset="0.3" stop-color="#ffcf70" stop-opacity="0.45"/>
+              <stop offset="1" stop-color="#ffcf70" stop-opacity="0"/>
+            </radialGradient>
+            <filter id="h-blur" x="-30%" y="-200%" width="160%" height="500%"><feGaussianBlur stdDeviation="9"/></filter>
+            <mask id="h-moon"><rect width="560" height="380" fill="#fff"/><circle cx="101" cy="63" r="15" fill="#000"/></mask>
+          </defs>
+          <rect width="560" height="380" fill="url(#h-sky)"/>
+          <g fill="#fff">
+            <circle class="twinkle" cx="34" cy="34" r="1.3"/><circle cx="150" cy="24" r="1"/>
+            <circle class="twinkle" cx="205" cy="70" r="1.4"/><circle cx="258" cy="30" r="1"/>
+            <circle class="twinkle" cx="318" cy="58" r="1.2"/><circle cx="350" cy="18" r="1"/>
+            <circle class="twinkle" cx="470" cy="40" r="1.4"/><circle cx="520" cy="86" r="1"/>
+            <circle class="twinkle" cx="28" cy="120" r="1"/><circle cx="168" cy="132" r="1.2"/>
+            <circle class="twinkle" cx="282" cy="112" r="1"/><circle cx="540" cy="22" r="1.2"/>
+            <circle class="twinkle" cx="440" cy="96" r="0.9"/><circle cx="236" cy="160" r="0.9"/>
+          </g>
+          <circle cx="93" cy="69" r="16" fill="#f3ead2" mask="url(#h-moon)"/>
+          <path d="M0 268V244l58-10 72 6 70 14 60 14z" fill="#16223d"/>
+          <g class="beam"><polygon points="402,123 -90,66 -90,182" fill="url(#h-beam)"/></g>
+          <rect y="268" width="560" height="112" fill="url(#h-sea)"/>
+          <g stroke="#3f6290" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round">
+            <path d="M24 286h34M96 298h52M190 284h28M40 318h60M150 330h44M238 312h50M70 352h56M200 360h40M290 342h36"/>
+          </g>
+          <g stroke="#f3ead2" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round">
+            <path d="M84 276h18M80 288h26M86 300h14"/>
+          </g>
+          <g fill="#0b1424">
+            <path d="M156 306h50l-8 9h-36z"/>
+            <path d="M178 306v-40" stroke="#0b1424" stroke-width="2"/>
+            <path d="M180 268v35h22z"/>
+          </g>
+          <path d="M300 380l30-80 42-32 48-6 50 8 50 22 40 8v80z" fill="#121a2d"/>
+          <path d="M340 380l25-62 55-18 60 12 80 18v50z" fill="#0d1422"/>
+          <g>
+            <path d="M382 268h40l-9-128h-22z" fill="#ebe4d8"/>
+            <path d="M389.6 160h24.8l1.5 22h-27.8zM386.5 204h31l1.6 22h-34.2zM383.4 248h37.2l1.4 20h-40z" fill="#c8443d"/>
+            <path d="M406 268h16l-9-128h-6z" fill="#000" fill-opacity="0.22"/>
+            <rect x="399" y="186" width="5" height="9" fill="#1d2635"/>
+            <rect x="398" y="230" width="6" height="10" fill="#1d2635"/>
+            <rect x="397" y="254" width="9" height="14" rx="3" fill="#1d2635"/>
+            <rect x="386" y="134" width="32" height="6" fill="#1d2635"/>
+            <rect x="391" y="112" width="22" height="22" fill="#ffe08a"/>
+            <path d="M398 112v22M406 112v22" stroke="#1d2635" stroke-width="1.5"/>
+            <path d="M387 112h30l-15-14z" fill="#c8443d"/>
+            <circle cx="402" cy="96" r="2.5" fill="#1d2635"/>
+          </g>
+          <circle cx="402" cy="123" r="50" fill="url(#h-glow)"/>
+          <g class="fog-a" filter="url(#h-blur)" fill="#c6d4e6" opacity="0.16">
+            <ellipse cx="150" cy="252" rx="180" ry="20"/>
+            <ellipse cx="440" cy="296" rx="200" ry="18"/>
+          </g>
+          <g class="fog-b" filter="url(#h-blur)" fill="#c6d4e6" opacity="0.11">
+            <ellipse cx="300" cy="212" rx="220" ry="16"/>
+            <ellipse cx="70" cy="334" rx="170" ry="15"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <section class="wrap" id="progress" aria-label="Your progress">
+      <div class="progress-card" id="progress-card"></div>
+      <div class="complete-banner" id="complete-banner" role="status"></div>
+    </section>
+
+    <section class="board" id="board" aria-labelledby="board-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2 id="board-title">The challenges</h2>
+            <p id="board-sub">Start anywhere. Easy ones first is a good plan.</p>
+          </div>
+          <div class="chips" role="group" aria-label="Filter by category" id="chips"></div>
+        </div>
+        <div class="grid" id="grid"></div>
+        <noscript><p class="rules">This CTF needs JavaScript: it's how your flags get checked.</p></noscript>
+      </div>
+    </section>
+
+    <section class="howto" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2 id="how-title">How to play</h2>
+            <p>New to all this? Perfect. Fogwhistle was made for you.</p>
+          </div>
+        </div>
+        <div class="howto-grid">
+          <details class="faq" open>
+            <summary>What is a CTF?</summary>
+            <p>Capture the flag is a puzzle game for practising cybersecurity. Each challenge hides a secret string called a <em>flag</em>; finding it proves you solved the puzzle. Every challenge here is a small, made-up version of a mistake that happens on real websites and systems.</p>
+          </details>
+          <details class="faq" open>
+            <summary>What does a flag look like?</summary>
+            <p>Always <code>FLAG{</code>, then words joined by underscores, then <code>}</code>. For example <code>FLAG{this_is_not_a_real_flag}</code>. Flags are case-sensitive, so copy the whole thing, including <code>FLAG{</code> and <code>}</code>.</p>
+          </details>
+          <details class="faq">
+            <summary>What tools do I need?</summary>
+            <p>Just your browser:</p>
+            <ul>
+              <li><b>View page source</b>: <kbd>Ctrl</kbd>+<kbd>U</kbd> (<kbd>Cmd</kbd>+<kbd>Option</kbd>+<kbd>U</kbd> on a Mac).</li>
+              <li><b>Developer tools</b>: <kbd>F12</kbd>, or right-click &rarr; Inspect. Look at the Sources, Console and Application tabs.</li>
+              <li>The <a href="toolbox.html">Toolbox</a>: decode text, search logs, look inside files and inspect images.</li>
+            </ul>
+            <p>Real CTF players also use Python, <code>grep</code> and similar tools. You won't need them here, but they work too.</p>
+          </details>
+          <details class="faq">
+            <summary>How do hints work?</summary>
+            <p>Every challenge has hints. Revealing one costs points, but only from that challenge's reward, and only when you solve it. Once a challenge is solved, its hints are free to read.</p>
+          </details>
+          <details class="faq">
+            <summary>Where is my progress saved?</summary>
+            <p>Only in this browser, using <code>localStorage</code>. There are no accounts and nothing is sent anywhere. Clearing your browsing data, or the Reset button above, starts you over.</p>
+          </details>
+          <details class="faq">
+            <summary>I'm stuck!</summary>
+            <p>Good: being stuck is most of what hacking feels like. Re-read the story (it's full of clues), reveal a hint, or try a different challenge and come back later. If you're really, truly done, there are full write-ups in the project's <code>SPOILERS.md</code> file.</p>
+          </details>
+        </div>
+        <p class="rules"><strong>Rules of the harbor.</strong> Everything you need is on this site, and every person, company and system in Fogwhistle is made up. Never try these techniques on websites or systems you don't own or don't have written permission to test. In the real world that's illegal, and it hurts real people.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p>Fogwhistle CTF &middot; an original beginner CTF by <a href="https://github.com/suryasreenivasan">suryasreenivasan</a> &middot; <a href="https://github.com/suryasreenivasan/fogwhistle-ctf">source</a> &middot; MIT License</p>
+      <p>All people, places and systems are fictional. IP addresses in the challenges come from ranges reserved for documentation.</p>
+    </div>
+  </footer>
+
+  <dialog id="challenge" class="challenge" aria-labelledby="dlg-title">
+    <div class="dlg-head" id="dlg-head">
+      <div>
+        <span class="cat-pill" id="dlg-cat"></span>
+        <h2 id="dlg-title">Challenge</h2>
+        <div class="dlg-meta" id="dlg-meta"></div>
+      </div>
+      <button class="dlg-close" type="button" aria-label="Close" data-close>&times;</button>
+    </div>
+    <div class="dlg-body" id="dlg-body"></div>
+  </dialog>
+
+  <div class="toast-zone" id="toasts" aria-live="polite"></div>
+
+  <script src="js/sha256.js"></script>
+  <script src="js/challenges.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

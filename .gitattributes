@@ -1,0 +1,5 @@
+# Keep line endings as LF everywhere, so the files GitHub Pages serves match the ones the
+# solver and the SHA-256 checks were built from.
+* text=auto eol=lf
+*.png binary
+*.ico binary

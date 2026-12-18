@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Toolbox | Fogwhistle CTF</title>
+  <meta name="description" content="Beginner-friendly tools for Fogwhistle CTF: a text decoder, a log explorer, a file inspector and an image bit-plane lab.">
+  <meta name="theme-color" content="#0a1420">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Ccircle cx='17' cy='17' r='16' fill='%23132640'/%3E%3Cpath d='M14 11h6l2 17h-10z' fill='%23f2ebdd'/%3E%3Cpath d='M13.2 17.5h7.6l.55 4.5h-8.7z' fill='%23e0514a'/%3E%3Crect x='13.5' y='7' width='7' height='4' rx='1' fill='%23ffd27a'/%3E%3Cpath d='M12.5 7h9l-4.5-3z' fill='%23e0514a'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="./" aria-label="Fogwhistle CTF home">
+        <svg viewBox="0 0 34 34" aria-hidden="true">
+          <circle cx="17" cy="17" r="16" fill="#132640" stroke="#2e4a69"/>
+          <path d="M14 11h6l2 17h-10z" fill="#f2ebdd"/>
+          <path d="M13.2 17.5h7.6l.55 4.5h-8.7z" fill="#e0514a"/>
+          <rect x="13.5" y="7" width="7" height="4" rx="1" fill="#ffd27a"/>
+          <path d="M12.5 7h9l-4.5-3z" fill="#e0514a"/>
+          <path d="M6 28.5c3.5-2 7-2 11 0s7.5 2 11 0" stroke="#5fd4c4" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">Fogwhistle</span><span class="brand-tag">CTF</span>
+      </a>
+      <nav class="topnav" aria-label="Main">
+        <a href="./">Challenges</a>
+        <a href="toolbox.html" aria-current="page">Toolbox</a>
+        <a href="./#how">How to play</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap tool">
+    <section class="tool-hero">
+      <h1>The Toolbox</h1>
+      <p>Everything you need to solve Fogwhistle, in your browser. Nothing you paste or open here leaves your computer. Real CTF players use bigger tools (Python, <code>grep</code>, <code>strings</code>, CyberChef), but these do the same jobs one step at a time, so you can see exactly what's happening.</p>
+    </section>
+
+    <div class="tabs" role="tablist" aria-label="Tools">
+      <button class="tab" type="button" role="tab" id="tab-text" aria-controls="panel-text" aria-selected="true" data-tool="text">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7V5h16v2M9 19h6M12 5v14"/></svg>Text workbench</button>
+      <button class="tab" type="button" role="tab" id="tab-log" aria-controls="panel-log" aria-selected="false" tabindex="-1" data-tool="log">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 6h14M5 10h14M5 14h9M5 18h6"/><circle cx="18" cy="17" r="2.5"/><path d="M20 19l2 2"/></svg>Log explorer</button>
+      <button class="tab" type="button" role="tab" id="tab-file" aria-controls="panel-file" aria-selected="false" tabindex="-1" data-tool="file">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>File inspector</button>
+      <button class="tab" type="button" role="tab" id="tab-image" aria-controls="panel-image" aria-selected="false" tabindex="-1" data-tool="image">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>Image lab</button>
+    </div>
+
+    <!-- ============================================================ text workbench -->
+    <section class="tabpanel" role="tabpanel" id="panel-text" aria-labelledby="tab-text">
+      <p class="tool-intro">Paste some text, then press a button to transform it. Peeling several layers? Press <b>Use output as input</b> between steps.</p>
+      <div class="tool-grid">
+        <div class="box">
+          <h2><label for="tw-in">Input</label></h2>
+          <textarea id="tw-in" spellcheck="false" placeholder="Paste something strange here..."></textarea>
+          <p class="detect" id="tw-detect" aria-live="polite"></p>
+        </div>
+        <div class="box">
+          <h2><label for="tw-out">Output</label></h2>
+          <textarea id="tw-out" spellcheck="false" readonly></textarea>
+          <p class="note" id="tw-note" role="status"></p>
+        </div>
+      </div>
+      <div class="box" style="margin-top:18px">
+        <h2>Operations</h2>
+        <div class="op-groups">
+          <div class="op-group"><span class="group-label">Encodings</span>
+            <button type="button" class="btn small" data-op="b64d">Base64 decode</button>
+            <button type="button" class="btn small" data-op="hexd">Hex decode</button>
+            <button type="button" class="btn small" data-op="bind">Binary decode</button>
+            <button type="button" class="btn small" data-op="urld">URL decode</button>
+            <button type="button" class="btn small" data-op="rev">Reverse text</button>
+            <button type="button" class="btn small ghost" data-op="b64e">Base64 encode</button>
+            <button type="button" class="btn small ghost" data-op="hexe">Hex encode</button>
+          </div>
+          <div class="op-group"><span class="group-label">Caesar</span>
+            <span class="inline-field"><label for="tw-shift">Shift by</label><input type="number" id="tw-shift" value="3" min="-25" max="25"></span>
+            <button type="button" class="btn small" data-op="rot">Shift letters</button>
+            <button type="button" class="btn small" data-op="rotall">Try all 25 shifts</button>
+          </div>
+          <div class="op-group"><span class="group-label">Vigen&egrave;re</span>
+            <span class="inline-field"><label for="tw-vkey">Keyword</label><input type="text" id="tw-vkey" placeholder="keyword" spellcheck="false"></span>
+            <button type="button" class="btn small" data-op="vigd">Decrypt</button>
+            <button type="button" class="btn small ghost" data-op="vige">Encrypt</button>
+          </div>
+          <div class="op-group"><span class="group-label">XOR</span>
+            <span class="inline-field"><label for="tw-xkey">Key</label><input type="text" id="tw-xkey" placeholder="key" spellcheck="false"></span>
+            <select id="tw-xkeyfmt" aria-label="Key format"><option value="text">key is text</option><option value="hex">key is hex</option></select>
+            <select id="tw-xinfmt" aria-label="Input format"><option value="hex">input is hex</option><option value="text">input is text</option></select>
+            <button type="button" class="btn small" data-op="xor">XOR</button>
+          </div>
+          <div class="row">
+            <button type="button" class="btn small" id="tw-swap">&#8645; Use output as input</button>
+            <button type="button" class="btn small ghost" id="tw-clear">Clear</button>
+          </div>
+        </div>
+      </div>
+      <div class="howto-grid" style="margin-top:18px">
+        <details class="faq"><summary>Encoding vs. encryption</summary><p><b>Encoding</b> (base64, hex, binary, URL encoding) just writes data in a different alphabet. There is no key: anyone can decode it. <b>Encryption</b> needs a secret key to undo. Lots of real &ldquo;secrets&rdquo; turn out to be merely encoded.</p></details>
+        <details class="faq"><summary>How do I recognise base64 and hex?</summary><p><b>Hex</b> uses only <code>0-9</code> and <code>a-f</code>, two characters per byte. <b>Base64</b> uses <code>A-Z a-z 0-9 + /</code>, its length is a multiple of 4, and it often ends with <code>=</code> or <code>==</code>. <b>Binary</b> is groups of eight <code>0</code>s and <code>1</code>s.</p></details>
+        <details class="faq"><summary>Caesar and Vigen&egrave;re</summary><p>A <b>Caesar</b> cipher shifts every letter by the same amount (with a shift of 3, A becomes D). A <b>Vigen&egrave;re</b> cipher uses a keyword to choose a different shift for each letter (A = 0, B = 1, &hellip;), repeating the keyword. Here, only letters use up keyword letters; spaces, numbers and symbols are left alone.</p></details>
+        <details class="faq"><summary>What is XOR?</summary><p>XOR compares bits: 1 when they differ, 0 when they're the same. XOR-ing with the same key twice gets you back where you started, so the same operation encrypts and decrypts. And if you know the plaintext and the ciphertext, XOR-ing them together gives you the key.</p></details>
+      </div>
+    </section>
+
+    <!-- ============================================================ log explorer -->
+    <section class="tabpanel" role="tabpanel" id="panel-log" aria-labelledby="tab-log" hidden>
+      <p class="tool-intro">Search a log file and count what you find. Logs are how defenders work out what happened after an attack, one line at a time.</p>
+      <div class="box">
+        <div class="file-pick">
+          <button type="button" class="btn small" id="log-load">Load portal-storm.log</button>
+          <label class="file-label">or open your own: <input type="file" id="log-file" accept=".log,.txt,text/plain"></label>
+          <span class="note" id="log-status" role="status"></span>
+        </div>
+        <div class="row" style="margin-top:14px">
+          <label for="log-filter">Show lines containing</label>
+          <input type="text" id="log-filter" spellcheck="false" placeholder="e.g.  result=fail      or      10.0.4.12 -health" style="max-width:420px">
+          <label><input type="checkbox" id="log-regex"> regex</label>
+        </div>
+        <p class="detect">Every word must appear in the line. Put <code>-</code> in front of a word to hide lines that contain it.</p>
+        <p class="note" id="log-count"></p>
+        <div class="logview" id="log-view" tabindex="0" aria-label="Matching log lines"></div>
+      </div>
+      <div class="box" style="margin-top:18px">
+        <h2>Count</h2>
+        <div class="row">
+          <label for="log-countby">Count the lines shown above by</label>
+          <select id="log-countby">
+            <option value="\bip=(\S+)">IP address (ip=...)</option>
+            <option value="\buser=(\S+)">user (user=...)</option>
+            <option value="\baction=(\S+)">action (action=...)</option>
+            <option value="\bresult=(\S+)">result (result=...)</option>
+            <option value="^\S+ (\d\d:\d\d)">minute</option>
+            <option value="custom">my own regex...</option>
+          </select>
+          <input type="text" id="log-countre" placeholder="regex with one (group)" spellcheck="false" hidden style="max-width:260px">
+          <button type="button" class="btn small" id="log-countbtn">Count</button>
+        </div>
+        <table class="counts" id="log-table"></table>
+        <p class="detect">Tip: click a value to show only the lines that contain it.</p>
+      </div>
+    </section>
+
+    <!-- ============================================================ file inspector -->
+    <section class="tabpanel" role="tabpanel" id="panel-file" aria-labelledby="tab-file" hidden>
+      <p class="tool-intro">See what's really inside a file: the first bytes (the &ldquo;magic number&rdquo; that says what kind of file it is), its structure, the readable text hiding in it, and the raw bytes in hexadecimal.</p>
+      <div class="box">
+        <div class="file-pick">
+          <select id="file-pick" aria-label="Challenge file">
+            <option value="">Choose a challenge file...</option>
+            <option value="files/postcard.png">postcard.png</option>
+            <option value="files/lighthouse-at-dusk.png">lighthouse-at-dusk.png</option>
+            <option value="files/portal-storm.log">portal-storm.log</option>
+          </select>
+          <label class="file-label">or open your own: <input type="file" id="file-file"></label>
+          <span class="note" id="file-status" role="status"></span>
+        </div>
+        <dl class="kv" id="file-summary" style="margin-top:12px"></dl>
+      </div>
+      <div class="tool-grid" style="margin-top:18px">
+        <div class="box"><h2>Structure</h2><div id="file-structure"><p class="note">Open a file to see its structure.</p></div></div>
+        <div class="box">
+          <h2>Readable text (like <code>strings</code>)</h2>
+          <div class="row"><label for="file-minlen">Only runs of at least</label><input type="number" id="file-minlen" value="8" min="3" max="64"><span class="note" style="margin:0">characters</span></div>
+          <pre class="output" id="file-strings"></pre>
+        </div>
+      </div>
+      <div class="box" style="margin-top:18px">
+        <h2>Hex view</h2>
+        <div class="seg" id="file-where" role="group" aria-label="Which bytes to show">
+          <button type="button" data-where="start" aria-pressed="true">First 512 bytes</button>
+          <button type="button" data-where="end" aria-pressed="false">Last 512 bytes</button>
+          <button type="button" data-where="after" aria-pressed="false">After the end marker</button>
+        </div>
+        <pre class="output hexdump" id="file-hex"></pre>
+      </div>
+    </section>
+
+    <!-- ============================================================ image lab -->
+    <section class="tabpanel" role="tabpanel" id="panel-image" aria-labelledby="tab-image" hidden>
+      <p class="tool-intro">Every pixel is three numbers, red, green and blue, from 0 to 255, each stored as 8 bits. A <em>bit plane</em> shows one bit of one color for every pixel: white where that bit is 1, black where it's 0. In a drawing, even the lowest bits make smooth patterns, so anything hidden there sticks out.</p>
+      <div class="box">
+        <div class="file-pick">
+          <select id="img-pick" aria-label="Challenge image">
+            <option value="">Choose a challenge image...</option>
+            <option value="files/lighthouse-at-dusk.png">lighthouse-at-dusk.png</option>
+            <option value="files/postcard.png">postcard.png</option>
+          </select>
+          <label class="file-label">or open your own: <input type="file" id="img-file" accept="image/*"></label>
+          <span class="note" id="img-status" role="status"></span>
+        </div>
+        <div class="row" style="margin-top:14px">
+          <span class="group-label">Channel</span>
+          <div class="seg" id="img-channel" role="group" aria-label="Color channel">
+            <button type="button" data-ch="0" aria-pressed="true">Red</button>
+            <button type="button" data-ch="1" aria-pressed="false">Green</button>
+            <button type="button" data-ch="2" aria-pressed="false">Blue</button>
+          </div>
+          <span class="group-label">Bit</span>
+          <div class="seg" id="img-bit" role="group" aria-label="Bit number (7 is the biggest, 0 the smallest)">
+            <button type="button" data-bit="7" aria-pressed="false">7</button>
+            <button type="button" data-bit="6" aria-pressed="false">6</button>
+            <button type="button" data-bit="5" aria-pressed="false">5</button>
+            <button type="button" data-bit="4" aria-pressed="false">4</button>
+            <button type="button" data-bit="3" aria-pressed="false">3</button>
+            <button type="button" data-bit="2" aria-pressed="false">2</button>
+            <button type="button" data-bit="1" aria-pressed="false">1</button>
+            <button type="button" data-bit="0" aria-pressed="true">0</button>
+          </div>
+        </div>
+        <div class="canvas-wrap" style="margin-top:14px">
+          <figure><figcaption>Original</figcaption><canvas class="view" id="img-orig" width="320" height="200"></canvas></figure>
+          <figure><figcaption id="img-planecap">Bit plane</figcaption><canvas class="view" id="img-plane" width="320" height="200"></canvas></figure>
+        </div>
+      </div>
+      <div class="box" style="margin-top:18px">
+        <h2>Extract hidden bits</h2>
+        <p class="detect" style="margin-top:0">Reads the chosen bit of the chosen channels from every pixel, left to right and top to bottom, then joins each group of 8 bits into one byte (first bit = biggest).</p>
+        <div class="row">
+          <span class="group-label">Channels</span>
+          <span class="checks"><label><input type="checkbox" id="ex-r" checked> R</label><label><input type="checkbox" id="ex-g" checked> G</label><label><input type="checkbox" id="ex-b" checked> B</label></span>
+          <label for="ex-bit">Bit</label><input type="number" id="ex-bit" value="0" min="0" max="7">
+          <button type="button" class="btn small" id="ex-go">Extract</button>
+        </div>
+        <p class="note" id="ex-note" role="status"></p>
+        <pre class="output" id="ex-out"></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p>Fogwhistle CTF &middot; <a href="./">back to the challenges</a></p>
+      <p>Everything here runs locally in your browser.</p>
+    </div>
+  </footer>
+
+  <script src="js/toolbox.js"></script>
+</body>
+</html>
