@@ -2,13 +2,17 @@
 
 **A beginner capture-the-flag that runs entirely in your browser.**
 
+[![Watch the 24-second explainer: the board, a challenge, the Toolbox and a solve](docs/explainer.jpg)](docs/explainer.mp4)
+
+*Click the picture to watch a 24-second tour (with sound): open a challenge, crack a cipher in the Toolbox, submit a flag, learn the defense.*
+
 Fogwhistle is a tiny, foggy harbor town that just put everything online: a website, a staff portal, a radio beacon, even the lighthouse's foghorn. The town council has hired you as its brand-new security apprentice, and before the winter storms arrive you have to find every weakness they left behind.
 
 Each weakness hides a flag that looks like `FLAG{like_this}`. Find it, submit it, and the site explains what went wrong and how real systems defend against the same trick.
 
 ![The challenge board: a night-time harbor with a sweeping lighthouse beam, your score and rank, and twelve challenge cards](docs/screenshots/hero.png)
 
-**Play it:** `https://suryasreenivasan.github.io/fogwhistle-ctf/` (once GitHub Pages is on, see below)
+**Play it:** https://suryasreenivasan.github.io/fogwhistle-ctf/
 
 No accounts, no installs, no server. Everything, including checking your answers, happens in your browser.
 
