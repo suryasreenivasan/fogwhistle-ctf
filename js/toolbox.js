@@ -875,7 +875,10 @@
       twNote("", "");
       updateDetect();
     }
-    if (tool === "dev" && src) loadSource(src);
+    if (tool === "dev" && src) {
+      loadSource(src);
+      $("#panel-dev").scrollIntoView();
+    }
     if (src && /^files\/[\w.-]+$/.test(src)) {
       if (tool === "log") loadLogUrl(src);
       if (tool === "file") {

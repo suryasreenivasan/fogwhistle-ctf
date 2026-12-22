@@ -559,3 +559,6 @@ canvas.view { display: block; width: 100%; height: auto; border: 1px solid var(-
   .topnav a { padding: 7px 9px; }
   .scorepill { margin-left: auto; }
 }
+.solved-panel { scroll-margin-top: 120px; }
+#panel-dev { scroll-margin-top: 130px; }
+#dev-find { flex: 1 1 200px; padding: 9px 12px; border: 1px solid var(--line-2); border-radius: 9px; font: 15px var(--mono); color: var(--text); background: var(--bg); }
