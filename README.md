@@ -2,9 +2,11 @@
 
 **A beginner capture-the-flag that runs entirely in your browser.**
 
-[![Watch the 24-second explainer: the board, a challenge, the Toolbox and a solve](docs/explainer.jpg)](docs/explainer.mp4)
+[![Watch the 24-second explainer: the board, a challenge, the Toolbox and a solve](docs/trailer-preview.webp)](https://suryasreenivasan.github.io/#trailer-fogwhistle-ctf)
 
-*Click the picture to watch a 24-second tour (with sound): open a challenge, crack a cipher in the Toolbox, submit a flag, learn the defense.*
+**[▶ Watch the trailer with sound](https://suryasreenivasan.github.io/#trailer-fogwhistle-ctf)** (24 seconds)
+
+*Open a challenge, crack a cipher in the Toolbox, submit a flag, learn the defense.*
 
 Fogwhistle is a tiny, foggy harbor town that just put everything online: a website, a staff portal, a radio beacon, even the lighthouse's foghorn. The town council has hired you as its brand-new security apprentice, and before the winter storms arrive you have to find every weakness they left behind.
 
