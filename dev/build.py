@@ -528,6 +528,7 @@ def cipher_block(text):
 def build_challenges(gen):
     harbor = {"href": "harbor/", "label": "Open the Harbor Authority website", "kind": "site"}
     portal = {"href": "harbor/portal/", "label": "Open the staff portal", "kind": "site"}
+    devtools = {"href": "toolbox.html#tool=dev", "label": "Pocket DevTools (for phones)", "kind": "tool"}
     workbench = {"href": "toolbox.html#tool=text", "label": "Open the Text workbench", "kind": "tool"}
 
     return [
@@ -541,14 +542,17 @@ def build_challenges(gen):
 part-time IT person, built it over a weekend and swears he cleaned everything up before launch.</p>
 <p>A web page is more than what you see. Your browser downloads the page's <em>source code</em>
 and only shows you part of it.</p>""",
-            links=[harbor],
+            guide=[
+                "Open the Harbor Authority website with the button below and have a look around. Nothing odd? Good, that's the point.",
+                "Now look underneath. On a computer, press <kbd>Ctrl</kbd>+<kbd>U</kbd> "
+                "(<kbd>Cmd</kbd>+<kbd>Option</kbd>+<kbd>U</kbd> on a Mac). On a phone, use <b>View its source</b> below.",
+                "Read it like a detective, or search it (<kbd>Ctrl</kbd>+<kbd>F</kbd>) for the thing every flag starts with.",
+                "Copy the whole flag, from <code>FLAG{</code> to <code>}</code>, paste it below and press Submit.",
+            ],
+            links=[harbor, {"href": "toolbox.html#tool=dev&src=harbor/index.html", "label": "View its source", "kind": "tool"}],
             hints=[
-                (5, "Every browser can show you the raw HTML of a page: right-click the page and choose "
-                    "<b>View page source</b>, or press <kbd>Ctrl</kbd>+<kbd>U</kbd> "
-                    "(<kbd>Cmd</kbd>+<kbd>Option</kbd>+<kbd>U</kbd> on a Mac)."),
-                (10, "Developers leave notes for themselves in HTML comments, which look like "
-                     "<code>&lt;!-- this --&gt;</code>. The browser never shows them, but they are still in "
-                     "the source. Use <kbd>Ctrl</kbd>+<kbd>F</kbd> to search it."),
+                (5, 'Developers leave notes for themselves in <em>comments</em>, which look like <code>&lt;!-- this --&gt;</code>. The page never shows them, but the source does.'),
+                (10, 'Look through the source near the harbor notices. Ezra signed the comment you want.'),
             ],
             lesson="""
 <p><strong>What happened:</strong> a note with a secret was left in an HTML comment. Comments are
@@ -568,11 +572,9 @@ its pages using a small, public text file that crawlers check before anything el
 that folder as the website's root.</p>""",
             links=[harbor],
             hints=[
-                (8, "The file is called <code>robots.txt</code>, and crawlers look for it at the root of a "
-                    "website. Try adding <code>robots.txt</code> to the end of the harbor website's address."),
-                (15, "Every path after <code>Disallow:</code> is somewhere the owners would rather nobody "
-                     "looked. Visit it. Paths in this file start from the harbor website's root, "
-                     "<code>harbor/</code>."),
+                (4, "Crawlers look for one particular text file at the root of every website, and its name is hiding in this challenge's title."),
+                (7, 'The file is <code>robots.txt</code>. Open the harbor website and add <code>robots.txt</code> to the end of its address, right after <code>harbor/</code>.'),
+                (12, 'Every path after <code>Disallow:</code> is somewhere the owners would rather nobody looked. Paths start from <code>harbor/</code>, so add one to the end of that address.'),
             ],
             lesson="""
 <p><strong>What happened:</strong> <code>robots.txt</code> politely asks well-behaved crawlers not to
@@ -590,13 +592,11 @@ of search results, use a <code>noindex</code> tag or header instead.</p>""",
 <p>The Harbor Authority's staff portal lets the crew check the duty roster. Ezra wrote the login
 page too, and he is very proud that the password is <q>not stored in plain text</q>.</p>
 <p>You don't have an account. Get in anyway.</p>""",
-            links=[portal, workbench],
+            links=[portal, workbench, devtools],
             hints=[
-                (10, "Where does the password check happen: on a server, or in your browser? View the login "
-                     "page's source and follow the <code>&lt;script src=...&gt;</code> link, or open DevTools "
-                     "(<kbd>F12</kbd>) and look in the <b>Sources</b> tab."),
-                (20, "The password is stored reversed and then base64-encoded. Undo both steps in the "
-                     "Toolbox's Text workbench (Reverse, then Base64 decode)."),
+                (5, 'Where does the password check happen: on a server, or in your browser?'),
+                (10, "View the login page's source and follow its <code>&lt;script src=...&gt;</code> to the file that does the checking. The username is in there too."),
+                (15, "Read what <code>decodeSecret</code> does to the stored text: two steps, and the Toolbox's Text workbench has a button for each."),
             ],
             lesson="""
 <p><strong>What happened:</strong> the login check ran in JavaScript, in your browser, so anyone can
@@ -613,13 +613,11 @@ authentication.</p>""",
 <p>Inside the staff portal there's a vault on the dashboard that only the Harbormaster may open.
 How does the portal remember who you are, and what you're allowed to do?</p>
 <p>Get into the portal first (see <b>Staff Only</b>), then give yourself a promotion.</p>""",
-            links=[portal],
+            links=[portal, devtools],
             hints=[
-                (12, "Open DevTools (<kbd>F12</kbd>), then <b>Application</b> &rarr; <b>Local storage</b> "
-                     "(Chrome and Edge) or <b>Storage</b> &rarr; <b>Local storage</b> (Firefox). What did the "
-                     "portal save when you logged in?"),
-                (25, "Double-click a value to edit it, then reload the dashboard. Which role does the vault "
-                     "ask for?"),
+                (7, 'You logged in once and the portal still knows you. It must have saved something in your browser.'),
+                (12, "Look in the portal's <b>Local storage</b>: DevTools (<kbd>F12</kbd>) &rarr; <b>Application</b> (<b>Storage</b> in Firefox), or Pocket DevTools in the Toolbox."),
+                (18, 'The saved note lists your role, and nothing stops you editing it. The locked vault tells you which role it wants. Reload the dashboard afterwards.'),
             ],
             lesson="""
 <p><strong>What happened:</strong> the portal stored your role in <code>localStorage</code> and
@@ -640,10 +638,9 @@ but those curly braces look awfully familiar.</p>
 {cipher_block(gen["bottle"])}""",
             links=[workbench],
             hints=[
-                (5, "This is one of the oldest ciphers there is: every letter is shifted the same number of "
-                    "places along the alphabet, wrapping around from Z to A."),
-                (10, "There are only 25 possible shifts. Paste the note into the Text workbench and press "
-                     "<b>Try all 25 shifts</b>. One of them reads like English."),
+                (3, 'The word before the curly brace has four letters, and you already know what it should say. How far did each letter move?'),
+                (5, "Every letter moved the same number of places along the alphabet, wrapping around from Z to A. That's a <em>Caesar cipher</em>, one of the oldest there is."),
+                (7, 'There are only 25 possible shifts, so you can simply try them all. The Text workbench has a button for that.'),
             ],
             lesson="""
 <p><strong>What happened:</strong> a Caesar cipher has only 25 possible keys, so trying every one
@@ -661,11 +658,9 @@ times as safe</q>. Scrape off the barnacles.</p>
 {cipher_block(gen["onion"])}""",
             links=[workbench],
             hints=[
-                (8, "Base64 text uses A&ndash;Z, a&ndash;z, 0&ndash;9, <code>+</code> and <code>/</code>, and "
-                    "often <em>ends</em> with one or two <code>=</code> signs. Where are the <code>=</code> "
-                    "signs here?"),
-                (15, "Reverse the text first. Then keep peeling, one layer at a time: base64 decode, hex "
-                     "decode, base64 decode. Use <b>Use output as input</b> between steps."),
+                (5, "This isn't a cipher, so there's no key to find. It's <em>encoding</em>: the same text written in a different alphabet, several times over."),
+                (8, 'Base64 text often <em>ends</em> with one or two <code>=</code> signs. Where are the <code>=</code> signs here?'),
+                (10, 'Turn it around first. After that, look at each result before you choose: only <code>0-9</code> and <code>a-f</code> means hex, a wider mix of letters means base64. <b>Use output as input</b> moves you to the next layer.'),
             ],
             lesson="""
 <p><strong>What happened:</strong> encoding (base64, hex, reversing) changes how data looks, not who
@@ -685,11 +680,9 @@ repeats. She says the keyword is <q>a name I could never forget</q>.</p>
 {cipher_block(gen["journal"])}""",
             links=[harbor, workbench],
             hints=[
-                (15, "People often pick keys and passwords from their own lives. Who does Odalys love most? "
-                     "The Harbor Authority's <b>staff page</b> might know."),
-                (30, "Check your guess with the part of the message you already know: the flag starts with "
-                     "<code>FLAG</code>. For each letter, key = cipher &minus; plain (A=0 &hellip; Z=25). "
-                     "Only letters use up key letters; spaces and punctuation are skipped."),
+                (10, 'People often pick keys and passwords from their own lives. Where could you read about Odalys?'),
+                (15, "The Harbor Authority's <b>staff page</b> says who she lives with. Try that name in the Text workbench's Vigen&egrave;re box."),
+                (20, 'To check a guess, use the part you already know: the flag starts with <code>FLAG</code>. For each letter, key = cipher &minus; plain (A=0 &hellip; Z=25). The key letters you get should appear in the name, which repeats.'),
             ],
             lesson="""
 <p><strong>What happened:</strong> two mistakes. The key came from public information (a pet's name on
@@ -712,11 +705,9 @@ message with a secret four-letter word, repeated over and over. Last night it se
 the message starts with <code>FLAG{{</code>.</p>""",
             links=[workbench],
             hints=[
-                (15, "XOR undoes itself. If <code>cipher = plain XOR key</code>, then "
-                     "<code>key = cipher XOR plain</code>."),
-                (30, "XOR the first four bytes of the message with the letters <code>FLAG</code> "
-                     "(<code>46 4c 41 47</code> in hex). That's the whole key. Then XOR the full message with "
-                     "it in the Text workbench."),
+                (10, 'XOR undoes itself. If <code>cipher = plain XOR key</code>, then <code>key = cipher XOR plain</code>.'),
+                (15, "You know the first four letters of the message, and the key is four letters long. That's enough."),
+                (20, 'In the Text workbench, XOR the message with the key <code>FLAG</code>. The first four characters that come out are the real key. Now XOR the message again with that.'),
             ],
             lesson="""
 <p><strong>What happened:</strong> knowing a little of the plaintext revealed the repeating key
@@ -741,10 +732,9 @@ alt="A postcard reading Greetings from Fogwhistle: a red and white lighthouse on
                  "kind": "tool"},
             ],
             hints=[
-                (8, "Image viewers only show the pixels. Look at the raw bytes instead: the Toolbox's File "
-                    "inspector lists the readable text inside any file, like the <code>strings</code> command."),
-                (15, "Every PNG file ends with a chunk called <code>IEND</code>, and image viewers stop "
-                     "reading there. What comes after it?"),
+                (5, 'Image viewers only show the pixels. A file is just bytes, and you can look at those directly.'),
+                (8, "Open it in the Toolbox's File inspector, which lists the pieces a PNG is made of and any readable text inside."),
+                (10, 'Every PNG ends with a piece called <code>IEND</code>, and image viewers stop reading there. What comes after it?'),
             ],
             lesson="""
 <p><strong>What happened:</strong> many file formats mark their own end, and programs ignore anything
@@ -770,10 +760,9 @@ alt="A painting of a lighthouse on a cliff at dusk, its beam sweeping across a p
                  "kind": "tool"},
             ],
             hints=[
-                (15, "Each pixel's color is three numbers from 0 to 255: red, green and blue. Changing the "
-                     "last bit of one of them (say 200 to 201) is far too small for an eye to notice."),
-                (25, "In the Toolbox's Image lab, view <b>bit 0</b> of each color channel. One of them looks "
-                     "like TV static. Extract bit 0 from that channel only."),
+                (10, 'Each pixel is three numbers from 0 to 255: red, green and blue. Changing the last bit of one of them (say 200 to 201) is far too small for an eye to notice.'),
+                (12, "In the Toolbox's Image lab, compare <b>bit 0</b> of the three color channels. One looks like TV static."),
+                (18, 'Under <b>Extract hidden bits</b>, tick only the channel with the static, keep bit 0, and extract.'),
             ],
             lesson="""
 <p><strong>What happened:</strong> hiding data in the least significant bits of pixels is called
@@ -820,8 +809,9 @@ and turn debug logging off in production.</p>""",
 <p>During storms, the lighthouse foghorn can be sounded by hand from its control panel, if you
 know the override code. Ezra <q>protected</q> the code check by scrambling its JavaScript so that
 nobody could read it.</p>
-<p>The override code is the flag.</p>""",
-            links=[{"href": "lighthouse/", "label": "Open the foghorn control panel", "kind": "site"}],
+<p>The override code is the flag. This is the hardest puzzle in town, and it's much easier on a
+computer, where you can run code in the Console.</p>""",
+            links=[{"href": "lighthouse/", "label": "Open the foghorn control panel", "kind": "site"}, devtools],
             hints=[
                 (20, "Open DevTools (<kbd>F12</kbd>) &rarr; <b>Sources</b> and find <code>foghorn.js</code>. "
                      "The <b>{}</b> button pretty-prints it. Work out what each odd name means, one at a time; "
@@ -884,7 +874,7 @@ def main():
             "id": c["id"], "title": c["title"], "category": c["category"], "difficulty": c["difficulty"],
             "points": c["points"], "start": c.get("start", False), "skill": c["skill"],
             "summary": c["summary"], "description": c["description"].strip(),
-            "links": c["links"],
+            "guide": c.get("guide", []), "links": c["links"],
             "hash": sha256(FLAGS[c["id"]]),
             "hints": [{"cost": cost, "text": b64(text)} for cost, text in c["hints"]],
             "decoys": [{"hash": sha256(flag), "message": b64(msg)} for flag, msg in c.get("decoys", [])],

@@ -514,3 +514,12 @@ canvas.view { display: block; width: 100%; height: auto; border: 1px solid var(-
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* ------------------------------------------------------------------ guided steps, pocket devtools */
+.guide { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.guide li { position: relative; padding: 2px 0 2px 42px; color: #d3dfeb; counter-increment: step; }
+.guide li::before { content: counter(step); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; font: 700 14px var(--mono); color: #1b1203; background: var(--amber); }
+.dev-source { position: relative; max-height: 420px; margin-top: 12px; overflow: auto; font-size: 13px; word-break: break-word; }
+.dev-source mark { color: #1b1203; background: var(--amber); }
+#dev-store { min-height: 84px; }
+#dev-page, #dev-find { max-width: 100%; min-width: 0; }

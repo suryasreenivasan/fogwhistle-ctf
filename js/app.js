@@ -38,6 +38,8 @@
 
   // ------------------------------------------------------------------ progress (localStorage)
 
+  const HAD_THREE_HINTS = ["storm-night", "foghorn-override"];
+
   function loadState() {
     let raw = {};
     try {
@@ -45,12 +47,18 @@
     } catch (e) {
       raw = {};
     }
-    const state = { solved: {}, hints: {} };
+    const state = { v: 2, solved: {}, hints: {} };
     for (const c of CHALLENGES) {
       const s = raw.solved && raw.solved[c.id];
       if (s) state.solved[c.id] = { at: Number(s.at) || Date.now(), award: Math.max(0, Number(s.award) || 0) };
       const h = raw.hints && raw.hints[c.id];
-      if (Array.isArray(h)) state.hints[c.id] = h.filter((i) => Number.isInteger(i) && i >= 0 && i < c.hints.length);
+      if (Array.isArray(h)) {
+        let used = h.filter((i) => Number.isInteger(i) && i >= 0 && i < c.hints.length);
+        // Version 1 had two hints where most challenges now have three, for the same total price.
+        // Someone who had bought both keeps everything they paid for, at no extra cost.
+        if (raw.v !== 2 && used.includes(1) && c.hints.length === 3 && !HAD_THREE_HINTS.includes(c.id)) used = [0, 1, 2];
+        state.hints[c.id] = used;
+      }
     }
     return state;
   }
@@ -357,6 +365,7 @@
     const body = $("#dlg-body");
     body.innerHTML =
       `<div class="story">${c.description}</div>` +
+      (c.guide.length && !solved ? `<h3>Your first flag, step by step</h3><ol class="guide">${c.guide.map((g) => `<li>${g}</li>`).join("")}</ol>` : "") +
       (c.links.length ? `<h3>Where to look</h3><div class="resources">${c.links.map(linkButton).join("")}</div>` : "") +
       (solved ? `<h3>Result</h3>${solvedHtml(c)}` : formHtml(c)) +
       hintsHtml(c) +
@@ -392,6 +401,8 @@
     el.innerHTML = html;
   }
 
+  const misses = {}; // wrong answers per challenge, this visit only
+
   async function submitFlag(event) {
     event.preventDefault();
     const c = current;
@@ -418,7 +429,11 @@
       const decoy = (o.decoys || []).find((d) => d.hash === hash);
       if (decoy) return feedback(fromB64(decoy.message), "warn");
     }
-    feedback("Not quite. Check for typos, extra spaces or missing characters, and try again.", "bad");
+    misses[c.id] = (misses[c.id] || 0) + 1;
+    const nextHint = c.hints.findIndex((h, i) => !hintsUsed(c.id).includes(i));
+    const nudge =
+      misses[c.id] >= 3 && nextHint >= 0 ? ` Stuck? Hint ${nextHint + 1} below costs only ${c.hints[nextHint].cost} points.` : "";
+    feedback("Not quite. Check for typos, extra spaces or missing characters, and try again." + nudge, "bad");
     input.select();
   }
 
@@ -478,7 +493,7 @@
     const reset = event.target.closest("#reset");
     if (reset) {
       twoStep(reset, "Click again to erase everything", () => {
-        state = { solved: {}, hints: {} };
+        state = { v: 2, solved: {}, hints: {} };
         save();
         renderAll();
         toast("Progress reset. Fresh fog, fresh start.");

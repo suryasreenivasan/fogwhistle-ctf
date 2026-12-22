@@ -24,22 +24,33 @@ window.FOGWHISTLE = {
    "skill": "Reading page source",
    "summary": "The Harbor Authority's brand-new website. Something was left below deck.",
    "description": "<p>Fogwhistle's Harbor Authority just launched its very first website. Ezra, the town's\npart-time IT person, built it over a weekend and swears he cleaned everything up before launch.</p>\n<p>A web page is more than what you see. Your browser downloads the page's <em>source code</em>\nand only shows you part of it.</p>",
+   "guide": [
+    "Open the Harbor Authority website with the button below and have a look around. Nothing odd? Good, that's the point.",
+    "Now look underneath. On a computer, press <kbd>Ctrl</kbd>+<kbd>U</kbd> (<kbd>Cmd</kbd>+<kbd>Option</kbd>+<kbd>U</kbd> on a Mac). On a phone, use <b>View its source</b> below.",
+    "Read it like a detective, or search it (<kbd>Ctrl</kbd>+<kbd>F</kbd>) for the thing every flag starts with.",
+    "Copy the whole flag, from <code>FLAG{</code> to <code>}</code>, paste it below and press Submit."
+   ],
    "links": [
     {
      "href": "harbor/",
      "label": "Open the Harbor Authority website",
      "kind": "site"
+    },
+    {
+     "href": "toolbox.html#tool=dev&src=harbor/index.html",
+     "label": "View its source",
+     "kind": "tool"
     }
    ],
    "hash": "9c745caf576d78995fe3a37ab7a6856bab343beaf5c27e8715c915b7dda6d8ea",
    "hints": [
     {
      "cost": 5,
-     "text": "RXZlcnkgYnJvd3NlciBjYW4gc2hvdyB5b3UgdGhlIHJhdyBIVE1MIG9mIGEgcGFnZTogcmlnaHQtY2xpY2sgdGhlIHBhZ2UgYW5kIGNob29zZSA8Yj5WaWV3IHBhZ2Ugc291cmNlPC9iPiwgb3IgcHJlc3MgPGtiZD5DdHJsPC9rYmQ+KzxrYmQ+VTwva2JkPiAoPGtiZD5DbWQ8L2tiZD4rPGtiZD5PcHRpb248L2tiZD4rPGtiZD5VPC9rYmQ+IG9uIGEgTWFjKS4="
+     "text": "RGV2ZWxvcGVycyBsZWF2ZSBub3RlcyBmb3IgdGhlbXNlbHZlcyBpbiA8ZW0+Y29tbWVudHM8L2VtPiwgd2hpY2ggbG9vayBsaWtlIDxjb2RlPiZsdDshLS0gdGhpcyAtLSZndDs8L2NvZGU+LiBUaGUgcGFnZSBuZXZlciBzaG93cyB0aGVtLCBidXQgdGhlIHNvdXJjZSBkb2VzLg=="
     },
     {
      "cost": 10,
-     "text": "RGV2ZWxvcGVycyBsZWF2ZSBub3RlcyBmb3IgdGhlbXNlbHZlcyBpbiBIVE1MIGNvbW1lbnRzLCB3aGljaCBsb29rIGxpa2UgPGNvZGU+Jmx0OyEtLSB0aGlzIC0tJmd0OzwvY29kZT4uIFRoZSBicm93c2VyIG5ldmVyIHNob3dzIHRoZW0sIGJ1dCB0aGV5IGFyZSBzdGlsbCBpbiB0aGUgc291cmNlLiBVc2UgPGtiZD5DdHJsPC9rYmQ+KzxrYmQ+Rjwva2JkPiB0byBzZWFyY2ggaXQu"
+     "text": "TG9vayB0aHJvdWdoIHRoZSBzb3VyY2UgbmVhciB0aGUgaGFyYm9yIG5vdGljZXMuIEV6cmEgc2lnbmVkIHRoZSBjb21tZW50IHlvdSB3YW50Lg=="
     }
    ],
    "decoys": [],
@@ -55,6 +66,7 @@ window.FOGWHISTLE = {
    "skill": "Checking robots.txt",
    "summary": "The harbor website asks robots to stay out of one place. Humans weren't mentioned.",
    "description": "<p>Search engines send robots (crawlers) to read websites. A website can ask them to skip some of\nits pages using a small, public text file that crawlers check before anything else.</p>\n<p>The Harbor Authority's website lives in the <code>harbor/</code> folder of this site, so treat\nthat folder as the website's root.</p>",
+   "guide": [],
    "links": [
     {
      "href": "harbor/",
@@ -65,12 +77,16 @@ window.FOGWHISTLE = {
    "hash": "5dd42750ab5a1dad69cd76a964df82eaf7315ed6b7f8d9d7aaf3cb1f70fa6fe2",
    "hints": [
     {
-     "cost": 8,
-     "text": "VGhlIGZpbGUgaXMgY2FsbGVkIDxjb2RlPnJvYm90cy50eHQ8L2NvZGU+LCBhbmQgY3Jhd2xlcnMgbG9vayBmb3IgaXQgYXQgdGhlIHJvb3Qgb2YgYSB3ZWJzaXRlLiBUcnkgYWRkaW5nIDxjb2RlPnJvYm90cy50eHQ8L2NvZGU+IHRvIHRoZSBlbmQgb2YgdGhlIGhhcmJvciB3ZWJzaXRlJ3MgYWRkcmVzcy4="
+     "cost": 4,
+     "text": "Q3Jhd2xlcnMgbG9vayBmb3Igb25lIHBhcnRpY3VsYXIgdGV4dCBmaWxlIGF0IHRoZSByb290IG9mIGV2ZXJ5IHdlYnNpdGUsIGFuZCBpdHMgbmFtZSBpcyBoaWRpbmcgaW4gdGhpcyBjaGFsbGVuZ2UncyB0aXRsZS4="
     },
     {
-     "cost": 15,
-     "text": "RXZlcnkgcGF0aCBhZnRlciA8Y29kZT5EaXNhbGxvdzo8L2NvZGU+IGlzIHNvbWV3aGVyZSB0aGUgb3duZXJzIHdvdWxkIHJhdGhlciBub2JvZHkgbG9va2VkLiBWaXNpdCBpdC4gUGF0aHMgaW4gdGhpcyBmaWxlIHN0YXJ0IGZyb20gdGhlIGhhcmJvciB3ZWJzaXRlJ3Mgcm9vdCwgPGNvZGU+aGFyYm9yLzwvY29kZT4u"
+     "cost": 7,
+     "text": "VGhlIGZpbGUgaXMgPGNvZGU+cm9ib3RzLnR4dDwvY29kZT4uIE9wZW4gdGhlIGhhcmJvciB3ZWJzaXRlIGFuZCBhZGQgPGNvZGU+cm9ib3RzLnR4dDwvY29kZT4gdG8gdGhlIGVuZCBvZiBpdHMgYWRkcmVzcywgcmlnaHQgYWZ0ZXIgPGNvZGU+aGFyYm9yLzwvY29kZT4u"
+    },
+    {
+     "cost": 12,
+     "text": "RXZlcnkgcGF0aCBhZnRlciA8Y29kZT5EaXNhbGxvdzo8L2NvZGU+IGlzIHNvbWV3aGVyZSB0aGUgb3duZXJzIHdvdWxkIHJhdGhlciBub2JvZHkgbG9va2VkLiBQYXRocyBzdGFydCBmcm9tIDxjb2RlPmhhcmJvci88L2NvZGU+LCBzbyBhZGQgb25lIHRvIHRoZSBlbmQgb2YgdGhhdCBhZGRyZXNzLg=="
     }
    ],
    "decoys": [],
@@ -86,6 +102,7 @@ window.FOGWHISTLE = {
    "skill": "Reading JavaScript in DevTools",
    "summary": "The staff portal has a login page. The login page has a problem.",
    "description": "<p>The Harbor Authority's staff portal lets the crew check the duty roster. Ezra wrote the login\npage too, and he is very proud that the password is <q>not stored in plain text</q>.</p>\n<p>You don't have an account. Get in anyway.</p>",
+   "guide": [],
    "links": [
     {
      "href": "harbor/portal/",
@@ -96,17 +113,26 @@ window.FOGWHISTLE = {
      "href": "toolbox.html#tool=text",
      "label": "Open the Text workbench",
      "kind": "tool"
+    },
+    {
+     "href": "toolbox.html#tool=dev",
+     "label": "Pocket DevTools (for phones)",
+     "kind": "tool"
     }
    ],
    "hash": "094989a58a2cb1a0e5102a2af1278cd7f8f65bd4e81d989b540e17e799c03339",
    "hints": [
     {
-     "cost": 10,
-     "text": "V2hlcmUgZG9lcyB0aGUgcGFzc3dvcmQgY2hlY2sgaGFwcGVuOiBvbiBhIHNlcnZlciwgb3IgaW4geW91ciBicm93c2VyPyBWaWV3IHRoZSBsb2dpbiBwYWdlJ3Mgc291cmNlIGFuZCBmb2xsb3cgdGhlIDxjb2RlPiZsdDtzY3JpcHQgc3JjPS4uLiZndDs8L2NvZGU+IGxpbmssIG9yIG9wZW4gRGV2VG9vbHMgKDxrYmQ+RjEyPC9rYmQ+KSBhbmQgbG9vayBpbiB0aGUgPGI+U291cmNlczwvYj4gdGFiLg=="
+     "cost": 5,
+     "text": "V2hlcmUgZG9lcyB0aGUgcGFzc3dvcmQgY2hlY2sgaGFwcGVuOiBvbiBhIHNlcnZlciwgb3IgaW4geW91ciBicm93c2VyPw=="
     },
     {
-     "cost": 20,
-     "text": "VGhlIHBhc3N3b3JkIGlzIHN0b3JlZCByZXZlcnNlZCBhbmQgdGhlbiBiYXNlNjQtZW5jb2RlZC4gVW5kbyBib3RoIHN0ZXBzIGluIHRoZSBUb29sYm94J3MgVGV4dCB3b3JrYmVuY2ggKFJldmVyc2UsIHRoZW4gQmFzZTY0IGRlY29kZSku"
+     "cost": 10,
+     "text": "VmlldyB0aGUgbG9naW4gcGFnZSdzIHNvdXJjZSBhbmQgZm9sbG93IGl0cyA8Y29kZT4mbHQ7c2NyaXB0IHNyYz0uLi4mZ3Q7PC9jb2RlPiB0byB0aGUgZmlsZSB0aGF0IGRvZXMgdGhlIGNoZWNraW5nLiBUaGUgdXNlcm5hbWUgaXMgaW4gdGhlcmUgdG9vLg=="
+    },
+    {
+     "cost": 15,
+     "text": "UmVhZCB3aGF0IDxjb2RlPmRlY29kZVNlY3JldDwvY29kZT4gZG9lcyB0byB0aGUgc3RvcmVkIHRleHQ6IHR3byBzdGVwcywgYW5kIHRoZSBUb29sYm94J3MgVGV4dCB3b3JrYmVuY2ggaGFzIGEgYnV0dG9uIGZvciBlYWNoLg=="
     }
    ],
    "decoys": [],
@@ -122,22 +148,32 @@ window.FOGWHISTLE = {
    "skill": "Editing localStorage",
    "summary": "You're in as a deckhand. The Harbormaster's vault wants a harbormaster.",
    "description": "<p>Inside the staff portal there's a vault on the dashboard that only the Harbormaster may open.\nHow does the portal remember who you are, and what you're allowed to do?</p>\n<p>Get into the portal first (see <b>Staff Only</b>), then give yourself a promotion.</p>",
+   "guide": [],
    "links": [
     {
      "href": "harbor/portal/",
      "label": "Open the staff portal",
      "kind": "site"
+    },
+    {
+     "href": "toolbox.html#tool=dev",
+     "label": "Pocket DevTools (for phones)",
+     "kind": "tool"
     }
    ],
    "hash": "134fa8c70163481380008bf74a49acae28fd9226b32dfdc4e2aadb8da0aba6df",
    "hints": [
     {
-     "cost": 12,
-     "text": "T3BlbiBEZXZUb29scyAoPGtiZD5GMTI8L2tiZD4pLCB0aGVuIDxiPkFwcGxpY2F0aW9uPC9iPiAmcmFycjsgPGI+TG9jYWwgc3RvcmFnZTwvYj4gKENocm9tZSBhbmQgRWRnZSkgb3IgPGI+U3RvcmFnZTwvYj4gJnJhcnI7IDxiPkxvY2FsIHN0b3JhZ2U8L2I+IChGaXJlZm94KS4gV2hhdCBkaWQgdGhlIHBvcnRhbCBzYXZlIHdoZW4geW91IGxvZ2dlZCBpbj8="
+     "cost": 7,
+     "text": "WW91IGxvZ2dlZCBpbiBvbmNlIGFuZCB0aGUgcG9ydGFsIHN0aWxsIGtub3dzIHlvdS4gSXQgbXVzdCBoYXZlIHNhdmVkIHNvbWV0aGluZyBpbiB5b3VyIGJyb3dzZXIu"
     },
     {
-     "cost": 25,
-     "text": "RG91YmxlLWNsaWNrIGEgdmFsdWUgdG8gZWRpdCBpdCwgdGhlbiByZWxvYWQgdGhlIGRhc2hib2FyZC4gV2hpY2ggcm9sZSBkb2VzIHRoZSB2YXVsdCBhc2sgZm9yPw=="
+     "cost": 12,
+     "text": "TG9vayBpbiB0aGUgcG9ydGFsJ3MgPGI+TG9jYWwgc3RvcmFnZTwvYj46IERldlRvb2xzICg8a2JkPkYxMjwva2JkPikgJnJhcnI7IDxiPkFwcGxpY2F0aW9uPC9iPiAoPGI+U3RvcmFnZTwvYj4gaW4gRmlyZWZveCksIG9yIFBvY2tldCBEZXZUb29scyBpbiB0aGUgVG9vbGJveC4="
+    },
+    {
+     "cost": 18,
+     "text": "VGhlIHNhdmVkIG5vdGUgbGlzdHMgeW91ciByb2xlLCBhbmQgbm90aGluZyBzdG9wcyB5b3UgZWRpdGluZyBpdC4gVGhlIGxvY2tlZCB2YXVsdCB0ZWxscyB5b3Ugd2hpY2ggcm9sZSBpdCB3YW50cy4gUmVsb2FkIHRoZSBkYXNoYm9hcmQgYWZ0ZXJ3YXJkcy4="
     }
    ],
    "decoys": [],
@@ -153,6 +189,7 @@ window.FOGWHISTLE = {
    "skill": "Brute-forcing a Caesar cipher",
    "summary": "A bottle washed up on the beach. The note inside is gibberish... or is it?",
    "description": "<p>Nell from customs found this note in a bottle on Fogwhistle beach. The letters are scrambled,\nbut those curly braces look awfully familiar.</p>\n<pre class=\"cipher\">Av dovlcly mpukz aopz ivaasl:\n\nAol vsk zfzhktpu vm Mvndopzasl opk hss opz uvalz dpao\nh Jhlzhy jpwoly. Lclyf slaaly tvclz aol zhtl ubtily vm\nwshjlz kvdu aol hswohila. Ol zhpk uvivkf dvbsk jyhjr pa.\n\nOlyl pz fvby wyvvm aoha zvtlivkf kpk:\nMSHN{adluaf_mpcl_rlfz_pz_uva_luvbno}\n\n- h mypluk ha aol spnoaovbzl</pre>",
+   "guide": [],
    "links": [
     {
      "href": "toolbox.html#tool=text",
@@ -163,12 +200,16 @@ window.FOGWHISTLE = {
    "hash": "d7b8c7d32c0150bd6480d0ae5a624efa8f1cd0d0ddce7d87a901dcccf08725e5",
    "hints": [
     {
-     "cost": 5,
-     "text": "VGhpcyBpcyBvbmUgb2YgdGhlIG9sZGVzdCBjaXBoZXJzIHRoZXJlIGlzOiBldmVyeSBsZXR0ZXIgaXMgc2hpZnRlZCB0aGUgc2FtZSBudW1iZXIgb2YgcGxhY2VzIGFsb25nIHRoZSBhbHBoYWJldCwgd3JhcHBpbmcgYXJvdW5kIGZyb20gWiB0byBBLg=="
+     "cost": 3,
+     "text": "VGhlIHdvcmQgYmVmb3JlIHRoZSBjdXJseSBicmFjZSBoYXMgZm91ciBsZXR0ZXJzLCBhbmQgeW91IGFscmVhZHkga25vdyB3aGF0IGl0IHNob3VsZCBzYXkuIEhvdyBmYXIgZGlkIGVhY2ggbGV0dGVyIG1vdmU/"
     },
     {
-     "cost": 10,
-     "text": "VGhlcmUgYXJlIG9ubHkgMjUgcG9zc2libGUgc2hpZnRzLiBQYXN0ZSB0aGUgbm90ZSBpbnRvIHRoZSBUZXh0IHdvcmtiZW5jaCBhbmQgcHJlc3MgPGI+VHJ5IGFsbCAyNSBzaGlmdHM8L2I+LiBPbmUgb2YgdGhlbSByZWFkcyBsaWtlIEVuZ2xpc2gu"
+     "cost": 5,
+     "text": "RXZlcnkgbGV0dGVyIG1vdmVkIHRoZSBzYW1lIG51bWJlciBvZiBwbGFjZXMgYWxvbmcgdGhlIGFscGhhYmV0LCB3cmFwcGluZyBhcm91bmQgZnJvbSBaIHRvIEEuIFRoYXQncyBhIDxlbT5DYWVzYXIgY2lwaGVyPC9lbT4sIG9uZSBvZiB0aGUgb2xkZXN0IHRoZXJlIGlzLg=="
+    },
+    {
+     "cost": 7,
+     "text": "VGhlcmUgYXJlIG9ubHkgMjUgcG9zc2libGUgc2hpZnRzLCBzbyB5b3UgY2FuIHNpbXBseSB0cnkgdGhlbSBhbGwuIFRoZSBUZXh0IHdvcmtiZW5jaCBoYXMgYSBidXR0b24gZm9yIHRoYXQu"
     }
    ],
    "decoys": [],
@@ -184,6 +225,7 @@ window.FOGWHISTLE = {
    "skill": "Spotting and peeling encodings",
    "summary": "Customs “encrypted” a manifest by wrapping it in layer after layer.",
    "description": "<p>The customs office says this line from a cargo manifest is <q>encrypted four times, so it's four\ntimes as safe</q>. Scrape off the barnacles.</p>\n<pre class=\"cipher\">==AZzAzMlZjM2YzNjZzN0QjN3czY2UmNzYTY2UzM3UTY1YjNyUzMzIjN1cTOzEzMzYDM3kzMxMTY1UzNjZzN0EWN2cTZ0QmNyYzY2QzNzMjM1IDN4cjY2ITN</pre>",
+   "guide": [],
    "links": [
     {
      "href": "toolbox.html#tool=text",
@@ -194,12 +236,16 @@ window.FOGWHISTLE = {
    "hash": "d5f8f18dae867e4e75107a9e44dfc3864b9cd443c1a7920569cc3faa9f8806c9",
    "hints": [
     {
-     "cost": 8,
-     "text": "QmFzZTY0IHRleHQgdXNlcyBBJm5kYXNoO1osIGEmbmRhc2g7eiwgMCZuZGFzaDs5LCA8Y29kZT4rPC9jb2RlPiBhbmQgPGNvZGU+LzwvY29kZT4sIGFuZCBvZnRlbiA8ZW0+ZW5kczwvZW0+IHdpdGggb25lIG9yIHR3byA8Y29kZT49PC9jb2RlPiBzaWducy4gV2hlcmUgYXJlIHRoZSA8Y29kZT49PC9jb2RlPiBzaWducyBoZXJlPw=="
+     "cost": 5,
+     "text": "VGhpcyBpc24ndCBhIGNpcGhlciwgc28gdGhlcmUncyBubyBrZXkgdG8gZmluZC4gSXQncyA8ZW0+ZW5jb2Rpbmc8L2VtPjogdGhlIHNhbWUgdGV4dCB3cml0dGVuIGluIGEgZGlmZmVyZW50IGFscGhhYmV0LCBzZXZlcmFsIHRpbWVzIG92ZXIu"
     },
     {
-     "cost": 15,
-     "text": "UmV2ZXJzZSB0aGUgdGV4dCBmaXJzdC4gVGhlbiBrZWVwIHBlZWxpbmcsIG9uZSBsYXllciBhdCBhIHRpbWU6IGJhc2U2NCBkZWNvZGUsIGhleCBkZWNvZGUsIGJhc2U2NCBkZWNvZGUuIFVzZSA8Yj5Vc2Ugb3V0cHV0IGFzIGlucHV0PC9iPiBiZXR3ZWVuIHN0ZXBzLg=="
+     "cost": 8,
+     "text": "QmFzZTY0IHRleHQgb2Z0ZW4gPGVtPmVuZHM8L2VtPiB3aXRoIG9uZSBvciB0d28gPGNvZGU+PTwvY29kZT4gc2lnbnMuIFdoZXJlIGFyZSB0aGUgPGNvZGU+PTwvY29kZT4gc2lnbnMgaGVyZT8="
+    },
+    {
+     "cost": 10,
+     "text": "VHVybiBpdCBhcm91bmQgZmlyc3QuIEFmdGVyIHRoYXQsIGxvb2sgYXQgZWFjaCByZXN1bHQgYmVmb3JlIHlvdSBjaG9vc2U6IG9ubHkgPGNvZGU+MC05PC9jb2RlPiBhbmQgPGNvZGU+YS1mPC9jb2RlPiBtZWFucyBoZXgsIGEgd2lkZXIgbWl4IG9mIGxldHRlcnMgbWVhbnMgYmFzZTY0LiA8Yj5Vc2Ugb3V0cHV0IGFzIGlucHV0PC9iPiBtb3ZlcyB5b3UgdG8gdGhlIG5leHQgbGF5ZXIu"
     }
    ],
    "decoys": [],
@@ -215,6 +261,7 @@ window.FOGWHISTLE = {
    "skill": "Vigenère and known plaintext",
    "summary": "The lighthouse keeper writes her journal in code. The key isn't hard to find.",
    "description": "<p>Odalys Wick, Fogwhistle's lighthouse keeper, writes her journal with a <em>Vigen&egrave;re\ncipher</em>: each letter is shifted by a different amount, following a secret keyword that\nrepeats. She says the keyword is <q>a name I could never forget</q>.</p>\n<pre class=\"cipher\">Levcet&#x27;d npuiaan, elf ffhrvpioty bf Pzzfmsrr.\n\nVsi ttfem kd kftkvni hsssv. Ghg qshhfen mpiqs jbupomog fa\nivd sxn rad vsi madc fntgleird vhmde rstgc qjdevgje.\nWpmvoofj lbs srep asliet atzyod kue ueegf gbrvlp bgrvn.\n\nK hvjtv ghkd npuiaan tr dour sq avziet eapw daeaov cibd zg.\nNqei uo jrlh: QPBG{grtu_xele_gbot_aetsnbrfd}\n\nEmsf: phcykf mp coteem prfsyzve. Brencnpf srls ke mt fre\ntqz ibsp go ifits.</pre>",
+   "guide": [],
    "links": [
     {
      "href": "harbor/",
@@ -230,12 +277,16 @@ window.FOGWHISTLE = {
    "hash": "6cf74a947888cb07a172625a425b86b6ee85e7f8c900f5e2ff8b83f982291c26",
    "hints": [
     {
-     "cost": 15,
-     "text": "UGVvcGxlIG9mdGVuIHBpY2sga2V5cyBhbmQgcGFzc3dvcmRzIGZyb20gdGhlaXIgb3duIGxpdmVzLiBXaG8gZG9lcyBPZGFseXMgbG92ZSBtb3N0PyBUaGUgSGFyYm9yIEF1dGhvcml0eSdzIDxiPnN0YWZmIHBhZ2U8L2I+IG1pZ2h0IGtub3cu"
+     "cost": 10,
+     "text": "UGVvcGxlIG9mdGVuIHBpY2sga2V5cyBhbmQgcGFzc3dvcmRzIGZyb20gdGhlaXIgb3duIGxpdmVzLiBXaGVyZSBjb3VsZCB5b3UgcmVhZCBhYm91dCBPZGFseXM/"
     },
     {
-     "cost": 30,
-     "text": "Q2hlY2sgeW91ciBndWVzcyB3aXRoIHRoZSBwYXJ0IG9mIHRoZSBtZXNzYWdlIHlvdSBhbHJlYWR5IGtub3c6IHRoZSBmbGFnIHN0YXJ0cyB3aXRoIDxjb2RlPkZMQUc8L2NvZGU+LiBGb3IgZWFjaCBsZXR0ZXIsIGtleSA9IGNpcGhlciAmbWludXM7IHBsYWluIChBPTAgJmhlbGxpcDsgWj0yNSkuIE9ubHkgbGV0dGVycyB1c2UgdXAga2V5IGxldHRlcnM7IHNwYWNlcyBhbmQgcHVuY3R1YXRpb24gYXJlIHNraXBwZWQu"
+     "cost": 15,
+     "text": "VGhlIEhhcmJvciBBdXRob3JpdHkncyA8Yj5zdGFmZiBwYWdlPC9iPiBzYXlzIHdobyBzaGUgbGl2ZXMgd2l0aC4gVHJ5IHRoYXQgbmFtZSBpbiB0aGUgVGV4dCB3b3JrYmVuY2gncyBWaWdlbiZlZ3JhdmU7cmUgYm94Lg=="
+    },
+    {
+     "cost": 20,
+     "text": "VG8gY2hlY2sgYSBndWVzcywgdXNlIHRoZSBwYXJ0IHlvdSBhbHJlYWR5IGtub3c6IHRoZSBmbGFnIHN0YXJ0cyB3aXRoIDxjb2RlPkZMQUc8L2NvZGU+LiBGb3IgZWFjaCBsZXR0ZXIsIGtleSA9IGNpcGhlciAmbWludXM7IHBsYWluIChBPTAgJmhlbGxpcDsgWj0yNSkuIFRoZSBrZXkgbGV0dGVycyB5b3UgZ2V0IHNob3VsZCBhcHBlYXIgaW4gdGhlIG5hbWUsIHdoaWNoIHJlcGVhdHMu"
     }
    ],
    "decoys": [],
@@ -251,6 +302,7 @@ window.FOGWHISTLE = {
    "skill": "Known-plaintext attack on XOR",
    "summary": "The radio beacon scrambles every message with XOR. We caught one.",
    "description": "<p>Pim Gannet runs Fogwhistle's radio beacon. To keep messages private, the beacon XORs every\nmessage with a secret four-letter word, repeated over and over. Last night it sent this\n(bytes written in hexadecimal):</p>\n<pre class=\"cipher\">04 19 0e 1e 39 3e 21 36 35 3b 10 29 2e 34 26 37\n36 30 37 2d 1d 37 3d 3c 23 3e 3c 06 3a 3a 3d 24</pre>\n<p>Pim says it's unbreakable without the key. But you know one thing for sure: like every flag,\nthe message starts with <code>FLAG{</code>.</p>",
+   "guide": [],
    "links": [
     {
      "href": "toolbox.html#tool=text",
@@ -261,12 +313,16 @@ window.FOGWHISTLE = {
    "hash": "e1a43b0cd4613e5306afcab004f86a2d2b5a7ab3ac1b32ee8879779bd688f9d4",
    "hints": [
     {
-     "cost": 15,
+     "cost": 10,
      "text": "WE9SIHVuZG9lcyBpdHNlbGYuIElmIDxjb2RlPmNpcGhlciA9IHBsYWluIFhPUiBrZXk8L2NvZGU+LCB0aGVuIDxjb2RlPmtleSA9IGNpcGhlciBYT1IgcGxhaW48L2NvZGU+Lg=="
     },
     {
-     "cost": 30,
-     "text": "WE9SIHRoZSBmaXJzdCBmb3VyIGJ5dGVzIG9mIHRoZSBtZXNzYWdlIHdpdGggdGhlIGxldHRlcnMgPGNvZGU+RkxBRzwvY29kZT4gKDxjb2RlPjQ2IDRjIDQxIDQ3PC9jb2RlPiBpbiBoZXgpLiBUaGF0J3MgdGhlIHdob2xlIGtleS4gVGhlbiBYT1IgdGhlIGZ1bGwgbWVzc2FnZSB3aXRoIGl0IGluIHRoZSBUZXh0IHdvcmtiZW5jaC4="
+     "cost": 15,
+     "text": "WW91IGtub3cgdGhlIGZpcnN0IGZvdXIgbGV0dGVycyBvZiB0aGUgbWVzc2FnZSwgYW5kIHRoZSBrZXkgaXMgZm91ciBsZXR0ZXJzIGxvbmcuIFRoYXQncyBlbm91Z2gu"
+    },
+    {
+     "cost": 20,
+     "text": "SW4gdGhlIFRleHQgd29ya2JlbmNoLCBYT1IgdGhlIG1lc3NhZ2Ugd2l0aCB0aGUga2V5IDxjb2RlPkZMQUc8L2NvZGU+LiBUaGUgZmlyc3QgZm91ciBjaGFyYWN0ZXJzIHRoYXQgY29tZSBvdXQgYXJlIHRoZSByZWFsIGtleS4gTm93IFhPUiB0aGUgbWVzc2FnZSBhZ2FpbiB3aXRoIHRoYXQu"
     }
    ],
    "decoys": [],
@@ -282,6 +338,7 @@ window.FOGWHISTLE = {
    "skill": "Looking inside files",
    "summary": "A cheerful postcard. Some of it doesn't show up on screen.",
    "description": "<p>The Harbor Authority mails this postcard to visitors. Ezra designed it. It looks perfectly\nnormal, but the file is a little bigger than a picture this size should be.</p>\n<figure class=\"evidence\"><img src=\"files/postcard.png\" width=\"720\" height=\"480\" loading=\"lazy\"\nalt=\"A postcard reading Greetings from Fogwhistle: a red and white lighthouse on rocks, sailboats, gulls and a sunny sky.\"></figure>",
+   "guide": [],
    "links": [
     {
      "href": "files/postcard.png",
@@ -297,12 +354,16 @@ window.FOGWHISTLE = {
    "hash": "216368bc2c53bbab40af4822467392fc3d0389ef143207b8578af21674de72e8",
    "hints": [
     {
-     "cost": 8,
-     "text": "SW1hZ2Ugdmlld2VycyBvbmx5IHNob3cgdGhlIHBpeGVscy4gTG9vayBhdCB0aGUgcmF3IGJ5dGVzIGluc3RlYWQ6IHRoZSBUb29sYm94J3MgRmlsZSBpbnNwZWN0b3IgbGlzdHMgdGhlIHJlYWRhYmxlIHRleHQgaW5zaWRlIGFueSBmaWxlLCBsaWtlIHRoZSA8Y29kZT5zdHJpbmdzPC9jb2RlPiBjb21tYW5kLg=="
+     "cost": 5,
+     "text": "SW1hZ2Ugdmlld2VycyBvbmx5IHNob3cgdGhlIHBpeGVscy4gQSBmaWxlIGlzIGp1c3QgYnl0ZXMsIGFuZCB5b3UgY2FuIGxvb2sgYXQgdGhvc2UgZGlyZWN0bHku"
     },
     {
-     "cost": 15,
-     "text": "RXZlcnkgUE5HIGZpbGUgZW5kcyB3aXRoIGEgY2h1bmsgY2FsbGVkIDxjb2RlPklFTkQ8L2NvZGU+LCBhbmQgaW1hZ2Ugdmlld2VycyBzdG9wIHJlYWRpbmcgdGhlcmUuIFdoYXQgY29tZXMgYWZ0ZXIgaXQ/"
+     "cost": 8,
+     "text": "T3BlbiBpdCBpbiB0aGUgVG9vbGJveCdzIEZpbGUgaW5zcGVjdG9yLCB3aGljaCBsaXN0cyB0aGUgcGllY2VzIGEgUE5HIGlzIG1hZGUgb2YgYW5kIGFueSByZWFkYWJsZSB0ZXh0IGluc2lkZS4="
+    },
+    {
+     "cost": 10,
+     "text": "RXZlcnkgUE5HIGVuZHMgd2l0aCBhIHBpZWNlIGNhbGxlZCA8Y29kZT5JRU5EPC9jb2RlPiwgYW5kIGltYWdlIHZpZXdlcnMgc3RvcCByZWFkaW5nIHRoZXJlLiBXaGF0IGNvbWVzIGFmdGVyIGl0Pw=="
     }
    ],
    "decoys": [],
@@ -318,6 +379,7 @@ window.FOGWHISTLE = {
    "skill": "Least-significant-bit steganography",
    "summary": "A painting of the lighthouse. One color is hiding something in plain sight.",
    "description": "<p>Odalys painted the lighthouse at dusk (on a computer) and hung it in the Harbor Authority\noffice. She mentioned that she <q>tucked a note into the blue</q>. The picture looks completely\nnormal.</p>\n<figure class=\"evidence\"><img src=\"files/lighthouse-at-dusk.png\" width=\"640\" height=\"400\" loading=\"lazy\"\nalt=\"A painting of a lighthouse on a cliff at dusk, its beam sweeping across a purple and orange sky over the sea.\"></figure>",
+   "guide": [],
    "links": [
     {
      "href": "files/lighthouse-at-dusk.png",
@@ -333,12 +395,16 @@ window.FOGWHISTLE = {
    "hash": "a6889519ca05874f5f1adcbdbe3c8bada7a0b4f40c5b72d1e7c680282b189ef3",
    "hints": [
     {
-     "cost": 15,
-     "text": "RWFjaCBwaXhlbCdzIGNvbG9yIGlzIHRocmVlIG51bWJlcnMgZnJvbSAwIHRvIDI1NTogcmVkLCBncmVlbiBhbmQgYmx1ZS4gQ2hhbmdpbmcgdGhlIGxhc3QgYml0IG9mIG9uZSBvZiB0aGVtIChzYXkgMjAwIHRvIDIwMSkgaXMgZmFyIHRvbyBzbWFsbCBmb3IgYW4gZXllIHRvIG5vdGljZS4="
+     "cost": 10,
+     "text": "RWFjaCBwaXhlbCBpcyB0aHJlZSBudW1iZXJzIGZyb20gMCB0byAyNTU6IHJlZCwgZ3JlZW4gYW5kIGJsdWUuIENoYW5naW5nIHRoZSBsYXN0IGJpdCBvZiBvbmUgb2YgdGhlbSAoc2F5IDIwMCB0byAyMDEpIGlzIGZhciB0b28gc21hbGwgZm9yIGFuIGV5ZSB0byBub3RpY2Uu"
     },
     {
-     "cost": 25,
-     "text": "SW4gdGhlIFRvb2xib3gncyBJbWFnZSBsYWIsIHZpZXcgPGI+Yml0IDA8L2I+IG9mIGVhY2ggY29sb3IgY2hhbm5lbC4gT25lIG9mIHRoZW0gbG9va3MgbGlrZSBUViBzdGF0aWMuIEV4dHJhY3QgYml0IDAgZnJvbSB0aGF0IGNoYW5uZWwgb25seS4="
+     "cost": 12,
+     "text": "SW4gdGhlIFRvb2xib3gncyBJbWFnZSBsYWIsIGNvbXBhcmUgPGI+Yml0IDA8L2I+IG9mIHRoZSB0aHJlZSBjb2xvciBjaGFubmVscy4gT25lIGxvb2tzIGxpa2UgVFYgc3RhdGljLg=="
+    },
+    {
+     "cost": 18,
+     "text": "VW5kZXIgPGI+RXh0cmFjdCBoaWRkZW4gYml0czwvYj4sIHRpY2sgb25seSB0aGUgY2hhbm5lbCB3aXRoIHRoZSBzdGF0aWMsIGtlZXAgYml0IDAsIGFuZCBleHRyYWN0Lg=="
     }
    ],
    "decoys": [],
@@ -354,6 +420,7 @@ window.FOGWHISTLE = {
    "skill": "Log analysis",
    "summary": "Someone got into the staff portal during the storm. The logs saw everything.",
    "description": "<p>On the night of the big storm, the staff portal's server kept a log of everything that\nhappened. The next morning there was an account that nobody remembered creating.</p>\n<p>Find the intruder, work out what they did, and recover the flag they left behind.</p>",
+   "guide": [],
    "links": [
     {
      "href": "files/portal-storm.log",
@@ -393,12 +460,18 @@ window.FOGWHISTLE = {
    "start": false,
    "skill": "Reverse engineering JavaScript",
    "summary": "The foghorn has a manual override. The code check runs in your browser.",
-   "description": "<p>During storms, the lighthouse foghorn can be sounded by hand from its control panel, if you\nknow the override code. Ezra <q>protected</q> the code check by scrambling its JavaScript so that\nnobody could read it.</p>\n<p>The override code is the flag.</p>",
+   "description": "<p>During storms, the lighthouse foghorn can be sounded by hand from its control panel, if you\nknow the override code. Ezra <q>protected</q> the code check by scrambling its JavaScript so that\nnobody could read it.</p>\n<p>The override code is the flag. This is the hardest puzzle in town, and it's much easier on a\ncomputer, where you can run code in the Console.</p>",
+   "guide": [],
    "links": [
     {
      "href": "lighthouse/",
      "label": "Open the foghorn control panel",
      "kind": "site"
+    },
+    {
+     "href": "toolbox.html#tool=dev",
+     "label": "Pocket DevTools (for phones)",
+     "kind": "tool"
     }
    ],
    "hash": "460fd31136d1789077f67220fafbd4f3156364b95c95bfd4a6504157a5a29142",

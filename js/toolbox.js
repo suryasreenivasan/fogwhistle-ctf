@@ -1,5 +1,5 @@
 /*
- * Fogwhistle CTF: the Toolbox. Four small tools that run entirely in your browser:
+ * Fogwhistle CTF: the Toolbox. Five small tools that run entirely in your browser:
  * a text workbench (encodings and classic ciphers), a log explorer, a file inspector
  * and an image bit-plane lab. Nothing is uploaded anywhere.
  */
@@ -107,7 +107,7 @@
 
   // ------------------------------------------------------------------ tabs and the address bar
 
-  const TOOLS = ["text", "log", "file", "image"];
+  const TOOLS = ["text", "log", "file", "image", "dev"];
   const tabs = $$(".tab");
 
   function selectTab(tool, focus) {
@@ -778,6 +778,91 @@
 
   // ------------------------------------------------------------------ start-up: #tool=...&src=...&input=...
 
+  // ------------------------------------------------------------------ pocket devtools
+  // Only reads Fogwhistle's own in-world pages, and only edits the pretend portal's session.
+
+  const PORTAL_KEY = "fogwhistle.portal.session";
+  const dev = { text: "" };
+
+  function drawSource() {
+    const q = $("#dev-find").value.trim().toLowerCase();
+    const pre = $("#dev-source");
+    pre.textContent = "";
+    let hits = 0;
+    let at = 0;
+    const low = dev.text.toLowerCase();
+    for (let i = q ? low.indexOf(q) : -1; i >= 0; i = low.indexOf(q, at)) {
+      const mark = document.createElement("mark");
+      mark.textContent = dev.text.slice(i, i + q.length);
+      pre.append(dev.text.slice(at, i), mark);
+      at = i + q.length;
+      hits++;
+    }
+    pre.append(dev.text.slice(at));
+    if (q) $("#dev-status").textContent = hits ? `${hits} match${hits === 1 ? "" : "es"}.` : "No matches.";
+    const first = pre.querySelector("mark");
+    if (first) pre.scrollTop = first.offsetTop - 40;
+  }
+
+  async function loadSource(path) {
+    const url = new URL(path, location.href);
+    const root = new URL("./", location.href);
+    const rel = url.href.slice(root.href.length);
+    if (!url.href.startsWith(root.href) || !/^(harbor|lighthouse)\/[\w./-]+\.(html|js)$/.test(rel)) return;
+    $("#dev-page").value = rel;
+    if ($("#dev-page").selectedIndex < 0) $("#dev-page").value = "";
+    $("#dev-find").value = "";
+    $("#dev-status").textContent = "Loading...";
+    $("#dev-scripts").textContent = "";
+    try {
+      dev.text = new TextDecoder().decode(await fetchBytes(rel));
+      drawSource();
+      $("#dev-source").scrollTop = 0;
+      $("#dev-status").textContent = `${rel}: ${dev.text.split("\n").length} lines.`;
+      for (const m of dev.text.matchAll(/<script src="([^"]+)"/g)) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "btn small";
+        b.textContent = `Follow <script src="${m[1]}">`;
+        b.addEventListener("click", () => loadSource(new URL(m[1], url).href));
+        $("#dev-scripts").append(b);
+      }
+    } catch (e) {
+      $("#dev-status").textContent = e.message;
+    }
+  }
+
+  function readStore() {
+    try {
+      $("#dev-store").value = localStorage.getItem(PORTAL_KEY) || "";
+    } catch (e) {
+      $("#dev-store-note").textContent = "This browser is blocking local storage.";
+    }
+  }
+
+  $("#dev-page").addEventListener("change", (e) => e.target.value && loadSource(e.target.value));
+  $("#dev-find").addEventListener("input", drawSource);
+  $("#dev-save").addEventListener("click", () => {
+    const value = $("#dev-store").value.trim();
+    const note = $("#dev-store-note");
+    try {
+      if (value) JSON.parse(value);
+    } catch (e) {
+      note.textContent = "That isn't valid JSON, so the portal couldn't read it. Check the quotes, commas and braces.";
+      return;
+    }
+    try {
+      if (value) localStorage.setItem(PORTAL_KEY, value);
+      else localStorage.removeItem(PORTAL_KEY);
+      note.textContent = "Saved. Open (or reload) the dashboard to see what the portal makes of it.";
+    } catch (e) {
+      note.textContent = "This browser is blocking local storage.";
+    }
+  });
+  window.addEventListener("storage", (e) => e.key === PORTAL_KEY && readStore());
+  window.addEventListener("focus", () => document.activeElement !== $("#dev-store") && readStore());
+  readStore();
+
   function route() {
     const params = new URLSearchParams(location.hash.slice(1));
     const tool = TOOLS.includes(params.get("tool")) ? params.get("tool") : "text";
@@ -790,6 +875,7 @@
       twNote("", "");
       updateDetect();
     }
+    if (tool === "dev" && src) loadSource(src);
     if (src && /^files\/[\w.-]+$/.test(src)) {
       if (tool === "log") loadLogUrl(src);
       if (tool === "file") {
