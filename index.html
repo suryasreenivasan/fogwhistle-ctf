@@ -133,22 +133,25 @@
       </div>
     </section>
 
-    <section class="wrap" id="progress" aria-label="Your progress">
-      <div class="progress-card" id="progress-card"></div>
-      <div class="complete-banner" id="complete-banner" role="status"></div>
-    </section>
-
     <section class="board" id="board" aria-labelledby="board-title">
       <div class="wrap">
-        <div class="section-head">
-          <div>
-            <h2 id="board-title">The challenges</h2>
-            <p id="board-sub">Follow the story from the top, or jump in anywhere.</p>
+        <div class="complete-banner" id="complete-banner" role="status"></div>
+        <div class="board-layout">
+          <aside class="sidebar" id="progress" aria-label="Your progress">
+            <div class="progress-card" id="progress-card"></div>
+          </aside>
+          <div class="board-main">
+            <div class="section-head">
+              <div>
+                <h2 id="board-title">The challenges</h2>
+                <p id="board-sub">Follow the story from the top, or jump in anywhere.</p>
+              </div>
+              <div class="chips" role="group" aria-label="Filter by category" id="chips"></div>
+            </div>
+            <div class="chapters" id="grid"></div>
+            <noscript><p class="rules">This CTF needs JavaScript: it's how your flags get checked.</p></noscript>
           </div>
-          <div class="chips" role="group" aria-label="Filter by category" id="chips"></div>
         </div>
-        <div class="grid" id="grid"></div>
-        <noscript><p class="rules">This CTF needs JavaScript: it's how your flags get checked.</p></noscript>
       </div>
     </section>
 
@@ -160,12 +163,18 @@
             <p>New to all this? Perfect. Fogwhistle was made for you.</p>
           </div>
         </div>
+        <ol class="steps">
+          <li><h3>Read the briefing</h3><p>Every challenge opens with a short story. The clues are in it.</p></li>
+          <li><h3>Investigate</h3><p>Follow the links under <b>Where to look</b>. The <a href="toolbox.html">Toolbox</a> has every tool you need.</p></li>
+          <li><h3>Submit the flag</h3><p>Paste it in, score the points, and learn how to stop the same trick.</p></li>
+        </ol>
+        <h3 class="faq-title">Questions</h3>
         <div class="howto-grid">
-          <details class="faq" open>
+          <details class="faq">
             <summary>What is a CTF?</summary>
             <p>Capture the flag is a puzzle game for practising cybersecurity. Each challenge hides a secret string called a <em>flag</em>; finding it proves you solved the puzzle. Every challenge here is a small, made-up version of a mistake that happens on real websites and systems.</p>
           </details>
-          <details class="faq" open>
+          <details class="faq">
             <summary>What does a flag look like?</summary>
             <p>Always <code>FLAG{</code>, then words joined by underscores, then <code>}</code>. For example <code>FLAG{this_is_not_a_real_flag}</code>. Flags are case-sensitive, so copy the whole thing, including <code>FLAG{</code> and <code>}</code>.</p>
           </details>
@@ -185,7 +194,7 @@
           </details>
           <details class="faq">
             <summary>Where is my progress saved?</summary>
-            <p>Only in this browser, using <code>localStorage</code>. There are no accounts and nothing is sent anywhere. Clearing your browsing data, or the Reset button above, starts you over.</p>
+            <p>Only in this browser, using <code>localStorage</code>. There are no accounts and nothing is sent anywhere. Clearing your browsing data, or the Reset progress button, starts you over.</p>
           </details>
           <details class="faq">
             <summary>I'm stuck!</summary>

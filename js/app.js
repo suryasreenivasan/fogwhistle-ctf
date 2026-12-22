@@ -208,12 +208,13 @@
     const card = (c) => {
       const solved = isSolved(c.id);
       return (
-        `<a class="card${solved ? " solved" : ""}" href="#c=${c.id}" data-id="${c.id}" data-cat="${c.category}">` +
-        `<span class="card-top"><span class="cat-pill">${ICONS[c.category]}${CATS[c.category].label}</span>` +
+        `<a class="card${solved ? " solved" : ""}${c === next ? " next" : ""}" href="#c=${c.id}" data-id="${c.id}" data-cat="${c.category}">` +
+        `<span class="card-no" aria-hidden="true">${solved ? "&#10003;" : CHALLENGES.indexOf(c) + 1}</span>` +
+        `<span class="card-main"><span class="card-title"><h4>${esc(c.title)}</h4>` +
         (c === next ? `<span class="start-tag">${solvedCount() ? "Up next" : "Start here"}</span>` : "") +
-        `</span><h3>${esc(c.title)}</h3><p>${esc(c.summary)}</p>` +
-        `<span class="card-foot">${difficulty(c.difficulty)}<span class="pts">${c.points} pts</span></span>` +
-        `<span class="stamp" aria-hidden="true">Captured</span>` +
+        `</span><span class="card-sum">${esc(c.summary)}</span></span>` +
+        `<span class="card-meta"><span class="cat-pill">${ICONS[c.category]}${CATS[c.category].label}</span>` +
+        `${difficulty(c.difficulty)}<span class="pts">${solved ? `+${state.solved[c.id].award}` : c.points} pts</span></span>` +
         (solved ? '<span class="visually-hidden">(solved)</span>' : "") +
         `</a>`
       );
@@ -223,10 +224,11 @@
         const done = chapterDone(ch);
         const all = done === ch.ids.length;
         return (
-          `<div class="chapter${all ? " done" : ""}" data-chapter="${i}"><span class="chapter-no">Chapter ${i + 1}</span>` +
-          `<h3>${esc(ch.title)}</h3><span class="chapter-count">${all ? "Complete" : `${done} of ${ch.ids.length}`}</span>` +
-          `<p>${esc(ch.intro)}</p></div>` +
-          ch.ids.map((id) => card(BY_ID[id])).join("")
+          `<section class="chapter${all ? " done" : ""}" id="chapter-${i + 1}" data-chapter="${i}" aria-labelledby="chapter-title-${i + 1}">` +
+          `<header class="chapter-head"><div><span class="chapter-no">Chapter ${i + 1}</span>` +
+          `<h3 id="chapter-title-${i + 1}">${esc(ch.title)}</h3><p>${esc(ch.intro)}</p></div>` +
+          `<span class="chapter-count">${all ? "Complete" : `${done} of ${ch.ids.length}`}</span></header>` +
+          `<div class="rows">${ch.ids.map((id) => card(BY_ID[id])).join("")}</div></section>`
         );
       })
       .join("");
@@ -265,12 +267,20 @@
       `stroke-dashoffset="${(circ * (1 - n / total)).toFixed(2)}" style="opacity:${n ? 1 : 0}"/></svg>` +
       `<div class="ring-label"><strong>${n}/${total}</strong><span>flags</span></div></div>` +
       `<div class="stats">` +
-      `<div class="stat"><span class="value" id="score-big" data-value="${score()}">${score()}</span><span class="label">points of ${MAX_SCORE}</span></div>` +
-      `<div class="stat rank"><span class="value">${rank(n)}</span><span class="label">your rank</span></div>` +
-      `<div class="stat"><span class="value">${hintsRevealed()}</span><span class="label">hints revealed</span></div>` +
+      `<div class="stat rank"><span class="label">Rank</span><span class="value">${rank(n)}</span></div>` +
+      `<div class="stat"><span class="label">Points</span><span class="value"><span id="score-big" data-value="${score()}">${score()}</span><small> / ${MAX_SCORE}</small></span></div>` +
       `<span class="visually-hidden">${n} of ${total} flags captured.</span></div>` +
-      `<div class="progress-tools"><button type="button" class="btn small danger" id="reset">Reset progress</button></div>` +
-      `<div class="catbars">${bars}</div>`;
+      `<nav class="side-block chapter-nav" aria-label="Chapters"><h3>Chapters</h3>` +
+      DATA.chapters
+        .map((ch, i) => {
+          const done = chapterDone(ch);
+          return `<a href="#chapter-${i + 1}"${done === ch.ids.length ? ' class="done"' : ""}><span>${i + 1}. ${esc(ch.title)}</span><span>${done}/${ch.ids.length}</span></a>`;
+        })
+        .join("") +
+      `</nav>` +
+      `<div class="side-block catbars"><h3>Skills</h3>${bars}</div>` +
+      `<div class="progress-tools"><span>${hintsRevealed()} hint${hintsRevealed() === 1 ? "" : "s"} revealed</span>` +
+      `<button type="button" class="btn small ghost danger" id="reset">Reset progress</button></div>`;
 
     countUp($("#score-top"), score());
     $("#rank-top").textContent = rank(n);
@@ -395,7 +405,7 @@
     cat.innerHTML = ICONS[c.category] + CATS[c.category].label;
     cat.style.color = `var(--${c.category})`;
     $("#dlg-title").textContent = c.title;
-    let meta = `<span>${esc(c.difficulty)}</span><span class="pts">${c.points} pts</span>`;
+    let meta = `<span>Chapter ${chapterOf(c) + 1}</span><span>Challenge ${CHALLENGES.indexOf(c) + 1} of ${CHALLENGES.length}</span><span>${esc(c.difficulty)}</span><span class="pts">${c.points} pts</span>`;
     if (solved) meta += `<span style="color:var(--good)">Solved &middot; +${state.solved[c.id].award}</span>`;
     else if (hintCost(c)) meta += `<span>Worth ${reward(c)} after hints</span>`;
     $("#dlg-meta").innerHTML = meta;
@@ -404,11 +414,14 @@
     const prevIndex = (CHALLENGES.indexOf(c) - 1 + CHALLENGES.length) % CHALLENGES.length;
     const body = $("#dlg-body");
     body.innerHTML =
-      `<div class="story">${c.description}</div>` +
-      (c.guide.length && !solved ? `<h3>Your first flag, step by step</h3><ol class="guide">${c.guide.map((g) => `<li>${g}</li>`).join("")}</ol>` : "") +
-      (c.links.length ? `<h3>Where to look</h3><div class="resources">${c.links.map(linkButton).join("")}</div>` : "") +
-      (solved ? `<h3>Result</h3>${solvedHtml(c)}` : formHtml(c)) +
-      hintsHtml(c) +
+      `<div class="dlg-grid"><div class="dlg-main">` +
+      (solved ? solvedHtml(c) : "") +
+      `<section><h3>Briefing</h3><div class="story">${c.description}</div></section>` +
+      (c.guide.length && !solved ? `<section><h3>Your first flag, step by step</h3><ol class="guide">${c.guide.map((g) => `<li>${g}</li>`).join("")}</ol></section>` : "") +
+      `</div><div class="dlg-side">` +
+      (c.links.length ? `<section><h3>Where to look</h3><div class="resources">${c.links.map(linkButton).join("")}</div></section>` : "") +
+      (solved ? "" : `<section class="submit-box">${formHtml(c)}</section>`) +
+      `<section>${hintsHtml(c)}</section></div></div>` +
       `<div class="dlg-foot">` +
       `<button type="button" class="btn small ghost" data-go="${CHALLENGES[prevIndex].id}">&larr; ${esc(CHALLENGES[prevIndex].title)}</button>` +
       (next && next !== c

@@ -58,10 +58,10 @@ window.FOGWHISTLE = {
    "summary": "The Harbor Authority's brand-new website. Something was left below deck.",
    "description": "<p>Fogwhistle's Harbor Authority just launched its very first website. Ezra, the town's\npart-time IT person, built it over a weekend and swears he cleaned everything up before launch.</p>\n<p>A web page is more than what you see. Your browser downloads the page's <em>source code</em>\nand only shows you part of it.</p>",
    "guide": [
-    "Open the Harbor Authority website with the button below and have a look around. Nothing odd? Good, that's the point.",
-    "Now look underneath. On a computer, press <kbd>Ctrl</kbd>+<kbd>U</kbd> (<kbd>Cmd</kbd>+<kbd>Option</kbd>+<kbd>U</kbd> on a Mac). On a phone, use <b>View its source</b> below.",
+    "Open the Harbor Authority website using the button under <b>Where to look</b>, and have a look around. Nothing odd? Good, that's the point.",
+    "Now look underneath. On a computer, press <kbd>Ctrl</kbd>+<kbd>U</kbd> (<kbd>Cmd</kbd>+<kbd>Option</kbd>+<kbd>U</kbd> on a Mac). On a phone, use <b>View its source</b> instead.",
     "Read it like a detective, or search it (<kbd>Ctrl</kbd>+<kbd>F</kbd>) for the thing every flag starts with.",
-    "Copy the whole flag, from <code>FLAG{</code> to <code>}</code>, paste it below and press Submit."
+    "Copy the whole flag, from <code>FLAG{</code> to <code>}</code>, paste it into the flag box and press Submit."
    ],
    "links": [
     {

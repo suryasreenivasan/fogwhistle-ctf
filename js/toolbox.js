@@ -126,8 +126,8 @@
     tab.addEventListener("keydown", (event) => {
       const i = tabs.indexOf(tab);
       let j = null;
-      if (event.key === "ArrowRight") j = (i + 1) % tabs.length;
-      if (event.key === "ArrowLeft") j = (i - 1 + tabs.length) % tabs.length;
+      if (event.key === "ArrowRight" || event.key === "ArrowDown") j = (i + 1) % tabs.length;
+      if (event.key === "ArrowLeft" || event.key === "ArrowUp") j = (i - 1 + tabs.length) % tabs.length;
       if (event.key === "Home") j = 0;
       if (event.key === "End") j = tabs.length - 1;
       if (j !== null) {
