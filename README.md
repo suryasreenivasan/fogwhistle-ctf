@@ -2,9 +2,9 @@
 
 **A beginner capture-the-flag that runs entirely in your browser.**
 
-[![Watch the 24-second explainer: the board, a challenge, the Toolbox and a solve](docs/trailer-preview.webp)](https://suryasreenivasan.github.io/#trailer-fogwhistle-ctf)
+[![Watch the 23-second trailer: the harbor, the chapter board, a first solve, the Toolbox and the flag count climbing](docs/trailer-preview.webp)](https://suryasreenivasan.github.io/#trailer-fogwhistle-ctf)
 
-**[▶ Watch the trailer with sound](https://suryasreenivasan.github.io/#trailer-fogwhistle-ctf)** (24 seconds)
+**[▶ Watch the trailer with sound](https://suryasreenivasan.github.io/#trailer-fogwhistle-ctf)** (23 seconds)
 
 *Open a challenge, crack a cipher in the Toolbox, submit a flag, learn the defense.*
 
