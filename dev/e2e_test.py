@@ -180,6 +180,32 @@ def board_tests(s, flags, data, decoy):
     check(not leaked, "saved progress contains no flags")
 
 
+def story_tests(s, flags, data):
+    print("\nStory, ending and older saves")
+    ids = [i for ch in data["chapters"] for i in ch["ids"]]
+    s.goto("index.html")
+    check("The light stays on" in s.text("#complete-banner") and "brass whistle" in s.text("#complete-banner"),
+          "the ending is shown again after a reload")
+    # A version 1 save: no "v", both of the two old hints bought on one challenge, one bought on another.
+    old = {"solved": {"under-the-hull": {"at": 1760000000000, "award": 45}},
+           "hints": {"under-the-hull": [0], "barnacles": [0, 1], "postcard": [0], "storm-night": [0, 1]}}
+    s.eval(f"localStorage.setItem({js(PROGRESS_KEY)}, {js(json.dumps(old))})")
+    s.goto("index.html")
+    check(s.text("#score-top") == "45" and s.text("#rank-top") == "Deckhand", "an old save keeps its score and rank")
+    check("Message in a Bottle" in s.text("#cta"), "the main button continues with the next challenge")
+    check(s.text('.chapter[data-chapter="0"] .chapter-count') == "1 of 5", "chapter progress is counted")
+    for cid, worth, shown in [("barnacles", 52, 3), ("postcard", 70, 1), ("storm-night", 110, 2)]:
+        title = next(c["title"] for c in data["challenges"] if c["id"] == cid)
+        s.open_challenge(cid, title)
+        check(f"Worth {worth} after" in s.text("#dlg-meta") and s.eval("document.querySelectorAll('.hint-text').length") == shown,
+              f"{title}: old hints carry over at no extra cost")
+    s.open_challenge("barnacles", "Barnacles")
+    s.submit(flags["barnacles"])
+    s.wait("document.querySelector('#solved-panel')")
+    check("Harbor log" in s.text("#solved-panel") and "2 of 5" in s.text("#solved-panel"), "a solve shows a log entry and chapter progress")
+    s.eval("localStorage.clear()")
+
+
 def world_tests(s, flags, decoy):
     user, password, role, _, _ = solve.portal_session_flags()
 
@@ -384,6 +410,7 @@ def main():
     print(f"Serving {ROOT} at {base}")
     try:
         board_tests(site, flags, data, decoy)
+        story_tests(site, flags, data)
         world_tests(site, flags, decoy)
         toolbox_tests(site, flags)
         errors = browser.errors()

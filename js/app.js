@@ -196,26 +196,50 @@
     return `<span class="diff">${dots} ${esc(d)}</span>`;
   }
 
+  const chapterOf = (c) => DATA.chapters.findIndex((ch) => ch.ids.includes(c.id));
+  const chapterDone = (ch) => ch.ids.filter(isSolved).length;
+
   function renderBoard() {
-    $("#grid").innerHTML = CHALLENGES.map((c) => {
+    const next = CHALLENGES.find((c) => !isSolved(c.id));
+    const cta = $("#cta");
+    cta.href = next ? `#c=${next.id}` : "#complete-banner";
+    cta.textContent = !next ? "Read the ending again" : solvedCount() ? `Continue: ${next.title}` : "Start with your first flag";
+
+    const card = (c) => {
       const solved = isSolved(c.id);
       return (
         `<a class="card${solved ? " solved" : ""}" href="#c=${c.id}" data-id="${c.id}" data-cat="${c.category}">` +
         `<span class="card-top"><span class="cat-pill">${ICONS[c.category]}${CATS[c.category].label}</span>` +
-        (c.start && !solved ? '<span class="start-tag">Start here</span>' : "") +
+        (c === next ? `<span class="start-tag">${solvedCount() ? "Up next" : "Start here"}</span>` : "") +
         `</span><h3>${esc(c.title)}</h3><p>${esc(c.summary)}</p>` +
         `<span class="card-foot">${difficulty(c.difficulty)}<span class="pts">${c.points} pts</span></span>` +
         `<span class="stamp" aria-hidden="true">Captured</span>` +
         (solved ? '<span class="visually-hidden">(solved)</span>' : "") +
         `</a>`
       );
-    }).join("");
+    };
+    $("#grid").innerHTML = DATA.chapters
+      .map((ch, i) => {
+        const done = chapterDone(ch);
+        const all = done === ch.ids.length;
+        return (
+          `<div class="chapter${all ? " done" : ""}" data-chapter="${i}"><span class="chapter-no">Chapter ${i + 1}</span>` +
+          `<h3>${esc(ch.title)}</h3><span class="chapter-count">${all ? "Complete" : `${done} of ${ch.ids.length}`}</span>` +
+          `<p>${esc(ch.intro)}</p></div>` +
+          ch.ids.map((id) => card(BY_ID[id])).join("")
+        );
+      })
+      .join("");
     applyFilter();
   }
 
   function applyFilter() {
     for (const card of document.querySelectorAll("#grid .card")) {
       card.classList.toggle("hidden", filter !== "all" && card.dataset.cat !== filter);
+    }
+    for (const el of document.querySelectorAll("#grid .chapter")) {
+      const ch = DATA.chapters[Number(el.dataset.chapter)];
+      el.classList.toggle("hidden", filter !== "all" && !ch.ids.some((id) => BY_ID[id].category === filter));
     }
   }
 
@@ -255,8 +279,12 @@
     if (n === total) {
       banner.classList.add("show");
       banner.innerHTML =
-        `<div><strong>All ${total} flags captured!</strong><br>` +
-        `<span>Final score ${score()} / ${MAX_SCORE}. Fogwhistle is safe for the winter, Keeper of the Light.</span></div>` +
+        `<p class="eyebrow">Epilogue</p><h2>The light stays on</h2>` +
+        `<div class="finale-text">${fromB64(DATA.finale)}</div>` +
+        `<p class="finale-score"><strong>All ${total} flags captured!</strong> Final score ${score()} / ${MAX_SCORE}, Keeper of the Light.</p>` +
+        `<details><summary>The harbor log: everything you fixed, and what you can do now</summary><ol>` +
+        CHALLENGES.map((c) => `<li><b>${esc(c.skill)}.</b> ${fromB64(c.story)}</li>`).join("") +
+        `</ol></details>` +
         `<button type="button" class="btn small" id="brag">${ICONS.copy}Copy a brag</button>`;
     } else {
       banner.classList.remove("show");
@@ -317,12 +345,24 @@
   function solvedHtml(c) {
     const s = state.solved[c.id];
     const spent = c.points - s.award;
+    const i = chapterOf(c);
+    const ch = DATA.chapters[i];
+    const done = chapterDone(ch);
+    const pips = ch.ids.map((id) => `<i class="${isSolved(id) ? "on" : ""}${id === c.id ? " now" : ""}"></i>`).join("");
+    const next = nextUnsolved(c);
     return (
       `<div class="solved-panel" id="solved-panel" tabindex="-1">` +
       `<p class="solved-title">${ICONS.flag} Flag captured! <span class="skill">${esc(c.skill)}</span></p>` +
       `<p class="solved-meta">+${s.award} points${spent > 0 ? ` (${spent} spent on hints)` : ""} &middot; solved ${esc(
         new Date(s.at).toLocaleString()
-      )}</p></div>` +
+      )}</p>` +
+      `<p class="log-entry"><span>Harbor log</span>${fromB64(c.story)}</p>` +
+      `<p class="chapter-pips"><span class="pips" aria-hidden="true">${pips}</span>Chapter ${i + 1}, ${esc(ch.title)}: ` +
+      `${done === ch.ids.length ? "<b>complete!</b>" : `${done} of ${ch.ids.length}`}</p>` +
+      (next
+        ? `<button type="button" class="btn primary" data-go="${next.id}">Next: ${esc(next.title)} &rarr;</button>`
+        : `<button type="button" class="btn primary" data-ending>See how it ends &rarr;</button>`) +
+      `</div>` +
       `<div class="lesson"><h3>What this teaches</h3>${fromB64(c.lesson)}</div>`
     );
   }
@@ -438,9 +478,12 @@
   }
 
   function solve(c) {
+    const before = rank(solvedCount());
     state.solved[c.id] = { at: Date.now(), award: reward(c) };
     save();
     renderAll();
+    const now = rank(solvedCount());
+    if (now !== before) toast(`New rank: ${now}`);
     toast(`Flag captured: ${c.title} (+${state.solved[c.id].award})`);
     const panel = $("#solved-panel");
     if (panel) {
@@ -455,6 +498,10 @@
     if (event.target === dlg) return dlg.close();
     const closer = event.target.closest("[data-close]");
     if (closer) return dlg.close();
+    if (event.target.closest("[data-ending]")) {
+      dlg.close();
+      return $("#complete-banner").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
     const go = event.target.closest("[data-go]");
     if (go) return openChallenge(go.dataset.go, false), history.replaceState(null, "", `#c=${go.dataset.go}`);
     const hintBtn = event.target.closest("[data-hint]");

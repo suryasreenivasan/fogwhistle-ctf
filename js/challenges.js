@@ -7,6 +7,39 @@
  */
 window.FOGWHISTLE = {
  "version": 1,
+ "finale": "PHA+VGhlIGZpcnN0IHJlYWwgc3Rvcm0gb2Ygd2ludGVyIGNvbWVzIGluIGp1c3QgYWZ0ZXIgbWlkbmlnaHQuIFRoZSBoYXJib3IgbGlnaHRzIHN0YXkgb24uIFRoZQpiZWFjb24gdGFsa3Mgb25seSB0byB0aGUgYm9hdHMgaXQgc2hvdWxkLiBTb21lYm9keSwgc29tZXdoZXJlIG91dCBpbiB0aGUgZGFyaywgdHJpZXMgdGhlIG9sZCBkb29ycwpvbmUgYWZ0ZXIgYW5vdGhlciwgYW5kIGZpbmRzIGV2ZXJ5IG9uZSBvZiB0aGVtIHNodXQuPC9wPgo8cD5JbiB0aGUgbW9ybmluZyB0aGVyZSdzIGEgcGFyY2VsIG9uIHlvdXIgZGVzazogYSBicmFzcyB3aGlzdGxlLCBhIHBvc3RjYXJkICh5b3UgY2hlY2s7IGl0J3Mgb25seQphIHBvc3RjYXJkKSBhbmQgYSBub3RlIHNpZ25lZCBieSBFenJhLCBOZWxsLCBQaW0sIE9kYWx5cyBhbmQgdGhlIEhhcmJvcm1hc3Rlci48L3A+CjxibG9ja3F1b3RlPllvdSBmb3VuZCBldmVyeXRoaW5nIHdlJ2QgbWlzc2VkLCBhbmQgdGhlbiB5b3Ugc2hvd2VkIHVzIGhvdyB0byBmaXggaXQuIFRoYXQgc2Vjb25kIHBhcnQKaXMgd2hhdCBtYWtlcyBhIGtlZXBlci4gVGhlIGxpZ2h0IGlzIHlvdXJzLjwvYmxvY2txdW90ZT4=",
+ "chapters": [
+  {
+   "title": "First Light",
+   "intro": "Small leaks around the harbor. A gentle start: no tools to install, nothing to know first.",
+   "ids": [
+    "under-the-hull",
+    "message-in-a-bottle",
+    "no-robots-allowed",
+    "postcard",
+    "barnacles"
+   ]
+  },
+  {
+   "title": "Behind the Counter",
+   "intro": "The harbor's staff trust their locks, their pictures and their diaries a little too much.",
+   "ids": [
+    "staff-only",
+    "promotion",
+    "lighthouse-at-dusk",
+    "keepers-journal"
+   ]
+  },
+  {
+   "title": "The Long Storm",
+   "intro": "Radio static, a break-in, and the foghorn itself. The hardest puzzles in town.",
+   "ids": [
+    "static-on-the-beacon",
+    "storm-night",
+    "foghorn-override"
+   ]
+  }
+ ],
  "categories": [
   "web",
   "crypto",
@@ -54,7 +87,45 @@ window.FOGWHISTLE = {
     }
    ],
    "decoys": [],
+   "story": "RXpyYSBnb2VzIHBpbmssIGRlbGV0ZXMgdGhlIG5vdGUsIGFuZCB0aGVuIHF1aWV0bHkgY2hlY2tzIGV2ZXJ5IG90aGVyIHBhZ2UuIFR3aWNlLiBIYXJib3Igd2Vic2l0ZTogb25lIGxlYWsgZmV3ZXIu",
    "lesson": "PHA+PHN0cm9uZz5XaGF0IGhhcHBlbmVkOjwvc3Ryb25nPiBhIG5vdGUgd2l0aCBhIHNlY3JldCB3YXMgbGVmdCBpbiBhbiBIVE1MIGNvbW1lbnQuIENvbW1lbnRzIGFyZQppbnZpc2libGUgb24gdGhlIHBhZ2UsIGJ1dCBldmVyeXRoaW5nIGluIHRoZSBIVE1MLCBDU1MgYW5kIEphdmFTY3JpcHQgaXMgc2VudCB0byBldmVyeSB2aXNpdG9yLjwvcD4KPHA+PHN0cm9uZz5EZWZlbmQgaXQ6PC9zdHJvbmc+IG5ldmVyIHB1dCBwYXNzd29yZHMsIGtleXMgb3IgaW50ZXJuYWwgbm90ZXMgaW4gZnJvbnQtZW5kIGNvZGUuIFN0cmlwCmNvbW1lbnRzIGluIHlvdXIgYnVpbGQgc3RlcCwgcmV2aWV3IGV4YWN0bHkgd2hhdCBnZXRzIGRlcGxveWVkLCBhbmQgdXNlIHNlY3JldC1zY2FubmluZyB0b29scyB0aGF0CmJsb2NrIGNvbW1pdHMgY29udGFpbmluZyBwYXNzd29yZHMgb3Iga2V5cy48L3A+"
+  },
+  {
+   "id": "message-in-a-bottle",
+   "title": "Message in a Bottle",
+   "category": "crypto",
+   "difficulty": "Easy",
+   "points": 50,
+   "start": false,
+   "skill": "Brute-forcing a Caesar cipher",
+   "summary": "A bottle washed up on the beach. The note inside is gibberish... or is it?",
+   "description": "<p>Nell from customs found this note in a bottle on Fogwhistle beach. The letters are scrambled,\nbut those curly braces look awfully familiar.</p>\n<pre class=\"cipher\">Av dovlcly mpukz aopz ivaasl:\n\nAol vsk zfzhktpu vm Mvndopzasl opk hss opz uvalz dpao\nh Jhlzhy jpwoly. Lclyf slaaly tvclz aol zhtl ubtily vm\nwshjlz kvdu aol hswohila. Ol zhpk uvivkf dvbsk jyhjr pa.\n\nOlyl pz fvby wyvvm aoha zvtlivkf kpk:\nMSHN{adluaf_mpcl_rlfz_pz_uva_luvbno}\n\n- h mypluk ha aol spnoaovbzl</pre>",
+   "guide": [],
+   "links": [
+    {
+     "href": "toolbox.html#tool=text",
+     "label": "Open the Text workbench",
+     "kind": "tool"
+    }
+   ],
+   "hash": "d7b8c7d32c0150bd6480d0ae5a624efa8f1cd0d0ddce7d87a901dcccf08725e5",
+   "hints": [
+    {
+     "cost": 3,
+     "text": "VGhlIHdvcmQgYmVmb3JlIHRoZSBjdXJseSBicmFjZSBoYXMgZm91ciBsZXR0ZXJzLCBhbmQgeW91IGFscmVhZHkga25vdyB3aGF0IGl0IHNob3VsZCBzYXkuIEhvdyBmYXIgZGlkIGVhY2ggbGV0dGVyIG1vdmU/"
+    },
+    {
+     "cost": 5,
+     "text": "RXZlcnkgbGV0dGVyIG1vdmVkIHRoZSBzYW1lIG51bWJlciBvZiBwbGFjZXMgYWxvbmcgdGhlIGFscGhhYmV0LCB3cmFwcGluZyBhcm91bmQgZnJvbSBaIHRvIEEuIFRoYXQncyBhIDxlbT5DYWVzYXIgY2lwaGVyPC9lbT4sIG9uZSBvZiB0aGUgb2xkZXN0IHRoZXJlIGlzLg=="
+    },
+    {
+     "cost": 7,
+     "text": "VGhlcmUgYXJlIG9ubHkgMjUgcG9zc2libGUgc2hpZnRzLCBzbyB5b3UgY2FuIHNpbXBseSB0cnkgdGhlbSBhbGwuIFRoZSBUZXh0IHdvcmtiZW5jaCBoYXMgYSBidXR0b24gZm9yIHRoYXQu"
+    }
+   ],
+   "decoys": [],
+   "story": "TmVsbCBsYXVnaHMgb3V0IGxvdWQ6IGN1c3RvbXMgaGFzIGJlZW4gc2NyYW1ibGluZyBpdHMgbm90ZXMgdGhlIHZlcnkgc2FtZSB3YXkgZm9yIHllYXJzLiBUaGUgY29kZSB3aGVlbCBnb2VzIGludG8gdGhlIHRvd24gbXVzZXVtLg==",
+   "lesson": "PHA+PHN0cm9uZz5XaGF0IGhhcHBlbmVkOjwvc3Ryb25nPiBhIENhZXNhciBjaXBoZXIgaGFzIG9ubHkgMjUgcG9zc2libGUga2V5cywgc28gdHJ5aW5nIGV2ZXJ5IG9uZQooYSA8ZW0+YnJ1dGUtZm9yY2UgYXR0YWNrPC9lbT4pIHRha2VzIGEgY29tcHV0ZXIsIG9yIGEgcGF0aWVudCBodW1hbiwgYSBmZXcgc2Vjb25kcy48L3A+CjxwPjxzdHJvbmc+RGVmZW5kIGl0Ojwvc3Ryb25nPiBuZXZlciBpbnZlbnQgeW91ciBvd24gY2lwaGVyLiBVc2UgbW9kZXJuLCB3ZWxsLXRlc3RlZCBlbmNyeXB0aW9uIHN1Y2ggYXMKQUVTLUdDTSBmcm9tIGEgdHJ1c3RlZCBsaWJyYXJ5LCB3aXRoIGtleXMgZmFyIHRvbyBsYXJnZSB0byB0cnkgb25lIGJ5IG9uZS48L3A+"
   },
   {
    "id": "no-robots-allowed",
@@ -90,7 +161,87 @@ window.FOGWHISTLE = {
     }
    ],
    "decoys": [],
+   "story": "VGhlIEhhcmJvcm1hc3RlciByZWFkcyB5b3VyIHJlcG9ydCBpbiBzaWxlbmNlLCB0aGVuIGFza3MgZm9yIGEgcmVhbCBsb2NrIG9uIHRoYXQgcGFnZS4gVGhlIHNpZ24gc2F5aW5nIOKAnHBsZWFzZSBkb24ndCBsb29r4oCdIGNvbWVzIGRvd24u",
    "lesson": "PHA+PHN0cm9uZz5XaGF0IGhhcHBlbmVkOjwvc3Ryb25nPiA8Y29kZT5yb2JvdHMudHh0PC9jb2RlPiBwb2xpdGVseSBhc2tzIHdlbGwtYmVoYXZlZCBjcmF3bGVycyBub3QgdG8KaW5kZXggc29tZSBwYXRocy4gSXQgaXMgcHVibGljLCBpdCBpcyBub3QgYSBsb2NrLCBhbmQgbGlzdGluZyBhIHByaXZhdGUgcGFnZSB0aGVyZSBwb2ludHMKc3RyYWlnaHQgYXQgaXQuPC9wPgo8cD48c3Ryb25nPkRlZmVuZCBpdDo8L3N0cm9uZz4gcHJvdGVjdCBwcml2YXRlIHBhZ2VzIHdpdGggcmVhbCBhdXRoZW50aWNhdGlvbiBhbmQgcGVybWlzc2lvbiBjaGVja3MKb24gdGhlIHNlcnZlci4gS2VlcCBzZW5zaXRpdmUgcGF0aHMgb3V0IG9mIDxjb2RlPnJvYm90cy50eHQ8L2NvZGU+IGVudGlyZWx5OyB0byBrZWVwIGEgcHVibGljIHBhZ2Ugb3V0Cm9mIHNlYXJjaCByZXN1bHRzLCB1c2UgYSA8Y29kZT5ub2luZGV4PC9jb2RlPiB0YWcgb3IgaGVhZGVyIGluc3RlYWQuPC9wPg=="
+  },
+  {
+   "id": "postcard",
+   "title": "Postcard from Fogwhistle",
+   "category": "forensics",
+   "difficulty": "Easy",
+   "points": 75,
+   "start": false,
+   "skill": "Looking inside files",
+   "summary": "A cheerful postcard. Some of it doesn't show up on screen.",
+   "description": "<p>The Harbor Authority mails this postcard to visitors. Ezra designed it. It looks perfectly\nnormal, but the file is a little bigger than a picture this size should be.</p>\n<figure class=\"evidence\"><img src=\"files/postcard.png\" width=\"720\" height=\"480\" loading=\"lazy\"\nalt=\"A postcard reading Greetings from Fogwhistle: a red and white lighthouse on rocks, sailboats, gulls and a sunny sky.\"></figure>",
+   "guide": [],
+   "links": [
+    {
+     "href": "files/postcard.png",
+     "label": "Download postcard.png",
+     "kind": "download"
+    },
+    {
+     "href": "toolbox.html#tool=file&src=files/postcard.png",
+     "label": "Open in the File inspector",
+     "kind": "tool"
+    }
+   ],
+   "hash": "216368bc2c53bbab40af4822467392fc3d0389ef143207b8578af21674de72e8",
+   "hints": [
+    {
+     "cost": 5,
+     "text": "SW1hZ2Ugdmlld2VycyBvbmx5IHNob3cgdGhlIHBpeGVscy4gQSBmaWxlIGlzIGp1c3QgYnl0ZXMsIGFuZCB5b3UgY2FuIGxvb2sgYXQgdGhvc2UgZGlyZWN0bHku"
+    },
+    {
+     "cost": 8,
+     "text": "T3BlbiBpdCBpbiB0aGUgVG9vbGJveCdzIEZpbGUgaW5zcGVjdG9yLCB3aGljaCBsaXN0cyB0aGUgcGllY2VzIGEgUE5HIGlzIG1hZGUgb2YgYW5kIGFueSByZWFkYWJsZSB0ZXh0IGluc2lkZS4="
+    },
+    {
+     "cost": 10,
+     "text": "RXZlcnkgUE5HIGVuZHMgd2l0aCBhIHBpZWNlIGNhbGxlZCA8Y29kZT5JRU5EPC9jb2RlPiwgYW5kIGltYWdlIHZpZXdlcnMgc3RvcCByZWFkaW5nIHRoZXJlLiBXaGF0IGNvbWVzIGFmdGVyIGl0Pw=="
+    }
+   ],
+   "decoys": [],
+   "story": "Rm91ciBodW5kcmVkIHBvc3RjYXJkcyBnbyBiYWNrIHRvIHRoZSBwcmludGVyLiBUaGUgbmV3IG9uZXMgYXJlIHNtYWxsZXIsIGFuZCBjb250YWluIG9ubHkgYSBwb3N0Y2FyZC4=",
+   "lesson": "PHA+PHN0cm9uZz5XaGF0IGhhcHBlbmVkOjwvc3Ryb25nPiBtYW55IGZpbGUgZm9ybWF0cyBtYXJrIHRoZWlyIG93biBlbmQsIGFuZCBwcm9ncmFtcyBpZ25vcmUgYW55dGhpbmcKYWZ0ZXIgaXQsIHNvIGEgZmlsZSBjYW4gcXVpZXRseSBjYXJyeSBleHRyYSBkYXRhOiBoaWRkZW4gbm90ZXMsIG9yIGV2ZW4gYSB3aG9sZSBzZWNvbmQgZmlsZS48L3A+CjxwPjxzdHJvbmc+RGVmZW5kIGl0Ojwvc3Ryb25nPiBjaGVjayB1cGxvYWRlZCBmaWxlcyBmb3IgdHJhaWxpbmcgZGF0YSwgYW5kIHJlLWVuY29kZSBpbWFnZXMgb24gdGhlCnNlcnZlciwgd2hpY2ggdGhyb3dzIGF3YXkgYW55dGhpbmcgZXh0cmEgKGFuZCB0aGUgbWV0YWRhdGEpLiBTdHJpcCBtZXRhZGF0YSBzdWNoIGFzIEdQUyBsb2NhdGlvbgpmcm9tIHBob3RvcyBiZWZvcmUgeW91IHB1Ymxpc2ggdGhlbS48L3A+"
+  },
+  {
+   "id": "barnacles",
+   "title": "Barnacles",
+   "category": "crypto",
+   "difficulty": "Easy",
+   "points": 75,
+   "start": false,
+   "skill": "Spotting and peeling encodings",
+   "summary": "Customs “encrypted” a manifest by wrapping it in layer after layer.",
+   "description": "<p>The customs office says this line from a cargo manifest is <q>encrypted four times, so it's four\ntimes as safe</q>. Scrape off the barnacles.</p>\n<pre class=\"cipher\">==AZzAzMlZjM2YzNjZzN0QjN3czY2UmNzYTY2UzM3UTY1YjNyUzMzIjN1cTOzEzMzYDM3kzMxMTY1UzNjZzN0EWN2cTZ0QmNyYzY2QzNzMjM1IDN4cjY2ITN</pre>",
+   "guide": [],
+   "links": [
+    {
+     "href": "toolbox.html#tool=text",
+     "label": "Open the Text workbench",
+     "kind": "tool"
+    }
+   ],
+   "hash": "d5f8f18dae867e4e75107a9e44dfc3864b9cd443c1a7920569cc3faa9f8806c9",
+   "hints": [
+    {
+     "cost": 5,
+     "text": "VGhpcyBpc24ndCBhIGNpcGhlciwgc28gdGhlcmUncyBubyBrZXkgdG8gZmluZC4gSXQncyA8ZW0+ZW5jb2Rpbmc8L2VtPjogdGhlIHNhbWUgdGV4dCB3cml0dGVuIGluIGEgZGlmZmVyZW50IGFscGhhYmV0LCBzZXZlcmFsIHRpbWVzIG92ZXIu"
+    },
+    {
+     "cost": 8,
+     "text": "QmFzZTY0IHRleHQgb2Z0ZW4gPGVtPmVuZHM8L2VtPiB3aXRoIG9uZSBvciB0d28gPGNvZGU+PTwvY29kZT4gc2lnbnMuIFdoZXJlIGFyZSB0aGUgPGNvZGU+PTwvY29kZT4gc2lnbnMgaGVyZT8="
+    },
+    {
+     "cost": 10,
+     "text": "VHVybiBpdCBhcm91bmQgZmlyc3QuIEFmdGVyIHRoYXQsIGxvb2sgYXQgZWFjaCByZXN1bHQgYmVmb3JlIHlvdSBjaG9vc2U6IG9ubHkgPGNvZGU+MC05PC9jb2RlPiBhbmQgPGNvZGU+YS1mPC9jb2RlPiBtZWFucyBoZXgsIGEgd2lkZXIgbWl4IG9mIGxldHRlcnMgbWVhbnMgYmFzZTY0LiA8Yj5Vc2Ugb3V0cHV0IGFzIGlucHV0PC9iPiBtb3ZlcyB5b3UgdG8gdGhlIG5leHQgbGF5ZXIu"
+    }
+   ],
+   "decoys": [],
+   "story": "Q3VzdG9tcyBjcm9zc2VzIG91dCDigJxlbmNyeXB0ZWQgZm91ciB0aW1lc+KAnSBhbmQgd3JpdGVzIOKAnHdyYXBwZWQgZm91ciB0aW1lc+KAnS4gTmVsbCBvcmRlcnMgc29tZSBhY3R1YWwgZW5jcnlwdGlvbi4=",
+   "lesson": "PHA+PHN0cm9uZz5XaGF0IGhhcHBlbmVkOjwvc3Ryb25nPiBlbmNvZGluZyAoYmFzZTY0LCBoZXgsIHJldmVyc2luZykgY2hhbmdlcyBob3cgZGF0YSBsb29rcywgbm90IHdobwpjYW4gcmVhZCBpdC4gVGhlcmUgaXMgbm8ga2V5LCBzbyBhbnlvbmUgY2FuIHVuZG8gaXQsIGFuZCBzdGFja2luZyBtb3JlIGxheWVycyBhZGRzIG5vIHNlY3VyaXR5LjwvcD4KPHA+PHN0cm9uZz5EZWZlbmQgaXQ6PC9zdHJvbmc+IHRyZWF0IGJhc2U2NCBhcyBwbGFpbiB0ZXh0IHdoZW4geW91IHJldmlldyBjb2RlLCBjb25maWdzIG9yIGxvZ3M7IGl0IGlzCmV2ZXJ5d2hlcmUsIGZyb20gZW1haWwgYXR0YWNobWVudHMgdG8gSFRUUCBsb2dpbiBoZWFkZXJzLiBJZiBzb21ldGhpbmcgbXVzdCBzdGF5IHNlY3JldCwgZW5jcnlwdCBpdAp3aXRoIGEgcmVhbCBrZXkgYW5kIGtlZXAgdGhhdCBrZXkgc2VjcmV0LjwvcD4="
   },
   {
    "id": "staff-only",
@@ -136,6 +287,7 @@ window.FOGWHISTLE = {
     }
    ],
    "decoys": [],
+   "story": "VGhlIHBhc3N3b3JkIGNoZWNrIG1vdmVzIG9mZiB0aGUgbG9naW4gcGFnZSBhbmQgb250byB0aGUgc2VydmVyLCB3aGVyZSB2aXNpdG9ycyBjYW4ndCByZWFkIGl0LiBFenJhIGFsc28gcGlja3MgYSBiZXR0ZXIgcGFzc3dvcmQu",
    "lesson": "PHA+PHN0cm9uZz5XaGF0IGhhcHBlbmVkOjwvc3Ryb25nPiB0aGUgbG9naW4gY2hlY2sgcmFuIGluIEphdmFTY3JpcHQsIGluIHlvdXIgYnJvd3Nlciwgc28gYW55b25lIGNhbgpyZWFkIGl0LiBFbmNvZGluZyB0aGUgcGFzc3dvcmQgKHJldmVyc2luZyBpdCwgYmFzZTY0KSBoaWRlcyBub3RoaW5nLCBiZWNhdXNlIGVuY29kaW5nIGhhcyBubyBrZXkuPC9wPgo8cD48c3Ryb25nPkRlZmVuZCBpdDo8L3N0cm9uZz4gY2hlY2sgcGFzc3dvcmRzIG9uIHRoZSBzZXJ2ZXIsIG5ldmVyIGluIHRoZSBicm93c2VyLiBTdG9yZSBvbmx5IHNsb3csCnNhbHRlZCBwYXNzd29yZCBoYXNoZXMgKGJjcnlwdCwgc2NyeXB0IG9yIEFyZ29uMiksIGFuZCBhZGQgcmF0ZSBsaW1pdGluZyBhbmQgbXVsdGktZmFjdG9yCmF1dGhlbnRpY2F0aW9uLjwvcD4="
   },
   {
@@ -177,197 +329,8 @@ window.FOGWHISTLE = {
     }
    ],
    "decoys": [],
+   "story": "Rm9yIG9uZSBhZnRlcm5vb24geW91IHdlcmUgSGFyYm9ybWFzdGVyLiBUaGUgcmVhbCBvbmUgYXNrcyBmb3IgdGhlIGhhdCBiYWNrLCBhbmQgaGFzIHRoZSBzZXJ2ZXIgZGVjaWRlIHdobydzIHdobyBmcm9tIG5vdyBvbi4=",
    "lesson": "PHA+PHN0cm9uZz5XaGF0IGhhcHBlbmVkOjwvc3Ryb25nPiB0aGUgcG9ydGFsIHN0b3JlZCB5b3VyIHJvbGUgaW4gPGNvZGU+bG9jYWxTdG9yYWdlPC9jb2RlPiBhbmQKYmVsaWV2ZWQgd2hhdGV2ZXIgaXQgZm91bmQgdGhlcmUuIFlvdXIgYnJvd3NlciBiZWxvbmdzIHRvIHlvdTogbG9jYWxTdG9yYWdlLCBjb29raWVzLCBoaWRkZW4gZm9ybQpmaWVsZHMgYW5kIEphdmFTY3JpcHQgdmFyaWFibGVzIGNhbiBhbGwgYmUgZWRpdGVkLjwvcD4KPHA+PHN0cm9uZz5EZWZlbmQgaXQ6PC9zdHJvbmc+IHRoZSBzZXJ2ZXIgZGVjaWRlcyB3aG8gc29tZW9uZSBpcyBhbmQgd2hhdCB0aGV5IG1heSBkby4gS2VlcCBzZXNzaW9ucwpvbiB0aGUgc2VydmVyIChvciB1c2Ugc2lnbmVkIHRva2VucyB0aGUgc2VydmVyIHZlcmlmaWVzKSBhbmQgY2hlY2sgcGVybWlzc2lvbnMgb24gdGhlIHNlcnZlciBmb3IKZXZlcnkgc2luZ2xlIHJlcXVlc3QuPC9wPg=="
-  },
-  {
-   "id": "message-in-a-bottle",
-   "title": "Message in a Bottle",
-   "category": "crypto",
-   "difficulty": "Easy",
-   "points": 50,
-   "start": false,
-   "skill": "Brute-forcing a Caesar cipher",
-   "summary": "A bottle washed up on the beach. The note inside is gibberish... or is it?",
-   "description": "<p>Nell from customs found this note in a bottle on Fogwhistle beach. The letters are scrambled,\nbut those curly braces look awfully familiar.</p>\n<pre class=\"cipher\">Av dovlcly mpukz aopz ivaasl:\n\nAol vsk zfzhktpu vm Mvndopzasl opk hss opz uvalz dpao\nh Jhlzhy jpwoly. Lclyf slaaly tvclz aol zhtl ubtily vm\nwshjlz kvdu aol hswohila. Ol zhpk uvivkf dvbsk jyhjr pa.\n\nOlyl pz fvby wyvvm aoha zvtlivkf kpk:\nMSHN{adluaf_mpcl_rlfz_pz_uva_luvbno}\n\n- h mypluk ha aol spnoaovbzl</pre>",
-   "guide": [],
-   "links": [
-    {
-     "href": "toolbox.html#tool=text",
-     "label": "Open the Text workbench",
-     "kind": "tool"
-    }
-   ],
-   "hash": "d7b8c7d32c0150bd6480d0ae5a624efa8f1cd0d0ddce7d87a901dcccf08725e5",
-   "hints": [
-    {
-     "cost": 3,
-     "text": "VGhlIHdvcmQgYmVmb3JlIHRoZSBjdXJseSBicmFjZSBoYXMgZm91ciBsZXR0ZXJzLCBhbmQgeW91IGFscmVhZHkga25vdyB3aGF0IGl0IHNob3VsZCBzYXkuIEhvdyBmYXIgZGlkIGVhY2ggbGV0dGVyIG1vdmU/"
-    },
-    {
-     "cost": 5,
-     "text": "RXZlcnkgbGV0dGVyIG1vdmVkIHRoZSBzYW1lIG51bWJlciBvZiBwbGFjZXMgYWxvbmcgdGhlIGFscGhhYmV0LCB3cmFwcGluZyBhcm91bmQgZnJvbSBaIHRvIEEuIFRoYXQncyBhIDxlbT5DYWVzYXIgY2lwaGVyPC9lbT4sIG9uZSBvZiB0aGUgb2xkZXN0IHRoZXJlIGlzLg=="
-    },
-    {
-     "cost": 7,
-     "text": "VGhlcmUgYXJlIG9ubHkgMjUgcG9zc2libGUgc2hpZnRzLCBzbyB5b3UgY2FuIHNpbXBseSB0cnkgdGhlbSBhbGwuIFRoZSBUZXh0IHdvcmtiZW5jaCBoYXMgYSBidXR0b24gZm9yIHRoYXQu"
-    }
-   ],
-   "decoys": [],
-   "lesson": "PHA+PHN0cm9uZz5XaGF0IGhhcHBlbmVkOjwvc3Ryb25nPiBhIENhZXNhciBjaXBoZXIgaGFzIG9ubHkgMjUgcG9zc2libGUga2V5cywgc28gdHJ5aW5nIGV2ZXJ5IG9uZQooYSA8ZW0+YnJ1dGUtZm9yY2UgYXR0YWNrPC9lbT4pIHRha2VzIGEgY29tcHV0ZXIsIG9yIGEgcGF0aWVudCBodW1hbiwgYSBmZXcgc2Vjb25kcy48L3A+CjxwPjxzdHJvbmc+RGVmZW5kIGl0Ojwvc3Ryb25nPiBuZXZlciBpbnZlbnQgeW91ciBvd24gY2lwaGVyLiBVc2UgbW9kZXJuLCB3ZWxsLXRlc3RlZCBlbmNyeXB0aW9uIHN1Y2ggYXMKQUVTLUdDTSBmcm9tIGEgdHJ1c3RlZCBsaWJyYXJ5LCB3aXRoIGtleXMgZmFyIHRvbyBsYXJnZSB0byB0cnkgb25lIGJ5IG9uZS48L3A+"
-  },
-  {
-   "id": "barnacles",
-   "title": "Barnacles",
-   "category": "crypto",
-   "difficulty": "Easy",
-   "points": 75,
-   "start": false,
-   "skill": "Spotting and peeling encodings",
-   "summary": "Customs “encrypted” a manifest by wrapping it in layer after layer.",
-   "description": "<p>The customs office says this line from a cargo manifest is <q>encrypted four times, so it's four\ntimes as safe</q>. Scrape off the barnacles.</p>\n<pre class=\"cipher\">==AZzAzMlZjM2YzNjZzN0QjN3czY2UmNzYTY2UzM3UTY1YjNyUzMzIjN1cTOzEzMzYDM3kzMxMTY1UzNjZzN0EWN2cTZ0QmNyYzY2QzNzMjM1IDN4cjY2ITN</pre>",
-   "guide": [],
-   "links": [
-    {
-     "href": "toolbox.html#tool=text",
-     "label": "Open the Text workbench",
-     "kind": "tool"
-    }
-   ],
-   "hash": "d5f8f18dae867e4e75107a9e44dfc3864b9cd443c1a7920569cc3faa9f8806c9",
-   "hints": [
-    {
-     "cost": 5,
-     "text": "VGhpcyBpc24ndCBhIGNpcGhlciwgc28gdGhlcmUncyBubyBrZXkgdG8gZmluZC4gSXQncyA8ZW0+ZW5jb2Rpbmc8L2VtPjogdGhlIHNhbWUgdGV4dCB3cml0dGVuIGluIGEgZGlmZmVyZW50IGFscGhhYmV0LCBzZXZlcmFsIHRpbWVzIG92ZXIu"
-    },
-    {
-     "cost": 8,
-     "text": "QmFzZTY0IHRleHQgb2Z0ZW4gPGVtPmVuZHM8L2VtPiB3aXRoIG9uZSBvciB0d28gPGNvZGU+PTwvY29kZT4gc2lnbnMuIFdoZXJlIGFyZSB0aGUgPGNvZGU+PTwvY29kZT4gc2lnbnMgaGVyZT8="
-    },
-    {
-     "cost": 10,
-     "text": "VHVybiBpdCBhcm91bmQgZmlyc3QuIEFmdGVyIHRoYXQsIGxvb2sgYXQgZWFjaCByZXN1bHQgYmVmb3JlIHlvdSBjaG9vc2U6IG9ubHkgPGNvZGU+MC05PC9jb2RlPiBhbmQgPGNvZGU+YS1mPC9jb2RlPiBtZWFucyBoZXgsIGEgd2lkZXIgbWl4IG9mIGxldHRlcnMgbWVhbnMgYmFzZTY0LiA8Yj5Vc2Ugb3V0cHV0IGFzIGlucHV0PC9iPiBtb3ZlcyB5b3UgdG8gdGhlIG5leHQgbGF5ZXIu"
-    }
-   ],
-   "decoys": [],
-   "lesson": "PHA+PHN0cm9uZz5XaGF0IGhhcHBlbmVkOjwvc3Ryb25nPiBlbmNvZGluZyAoYmFzZTY0LCBoZXgsIHJldmVyc2luZykgY2hhbmdlcyBob3cgZGF0YSBsb29rcywgbm90IHdobwpjYW4gcmVhZCBpdC4gVGhlcmUgaXMgbm8ga2V5LCBzbyBhbnlvbmUgY2FuIHVuZG8gaXQsIGFuZCBzdGFja2luZyBtb3JlIGxheWVycyBhZGRzIG5vIHNlY3VyaXR5LjwvcD4KPHA+PHN0cm9uZz5EZWZlbmQgaXQ6PC9zdHJvbmc+IHRyZWF0IGJhc2U2NCBhcyBwbGFpbiB0ZXh0IHdoZW4geW91IHJldmlldyBjb2RlLCBjb25maWdzIG9yIGxvZ3M7IGl0IGlzCmV2ZXJ5d2hlcmUsIGZyb20gZW1haWwgYXR0YWNobWVudHMgdG8gSFRUUCBsb2dpbiBoZWFkZXJzLiBJZiBzb21ldGhpbmcgbXVzdCBzdGF5IHNlY3JldCwgZW5jcnlwdCBpdAp3aXRoIGEgcmVhbCBrZXkgYW5kIGtlZXAgdGhhdCBrZXkgc2VjcmV0LjwvcD4="
-  },
-  {
-   "id": "keepers-journal",
-   "title": "The Keeper's Journal",
-   "category": "crypto",
-   "difficulty": "Medium",
-   "points": 150,
-   "start": false,
-   "skill": "Vigenère and known plaintext",
-   "summary": "The lighthouse keeper writes her journal in code. The key isn't hard to find.",
-   "description": "<p>Odalys Wick, Fogwhistle's lighthouse keeper, writes her journal with a <em>Vigen&egrave;re\ncipher</em>: each letter is shifted by a different amount, following a secret keyword that\nrepeats. She says the keyword is <q>a name I could never forget</q>.</p>\n<pre class=\"cipher\">Levcet&#x27;d npuiaan, elf ffhrvpioty bf Pzzfmsrr.\n\nVsi ttfem kd kftkvni hsssv. Ghg qshhfen mpiqs jbupomog fa\nivd sxn rad vsi madc fntgleird vhmde rstgc qjdevgje.\nWpmvoofj lbs srep asliet atzyod kue ueegf gbrvlp bgrvn.\n\nK hvjtv ghkd npuiaan tr dour sq avziet eapw daeaov cibd zg.\nNqei uo jrlh: QPBG{grtu_xele_gbot_aetsnbrfd}\n\nEmsf: phcykf mp coteem prfsyzve. Brencnpf srls ke mt fre\ntqz ibsp go ifits.</pre>",
-   "guide": [],
-   "links": [
-    {
-     "href": "harbor/",
-     "label": "Open the Harbor Authority website",
-     "kind": "site"
-    },
-    {
-     "href": "toolbox.html#tool=text",
-     "label": "Open the Text workbench",
-     "kind": "tool"
-    }
-   ],
-   "hash": "6cf74a947888cb07a172625a425b86b6ee85e7f8c900f5e2ff8b83f982291c26",
-   "hints": [
-    {
-     "cost": 10,
-     "text": "UGVvcGxlIG9mdGVuIHBpY2sga2V5cyBhbmQgcGFzc3dvcmRzIGZyb20gdGhlaXIgb3duIGxpdmVzLiBXaGVyZSBjb3VsZCB5b3UgcmVhZCBhYm91dCBPZGFseXM/"
-    },
-    {
-     "cost": 15,
-     "text": "VGhlIEhhcmJvciBBdXRob3JpdHkncyA8Yj5zdGFmZiBwYWdlPC9iPiBzYXlzIHdobyBzaGUgbGl2ZXMgd2l0aC4gVHJ5IHRoYXQgbmFtZSBpbiB0aGUgVGV4dCB3b3JrYmVuY2gncyBWaWdlbiZlZ3JhdmU7cmUgYm94Lg=="
-    },
-    {
-     "cost": 20,
-     "text": "VG8gY2hlY2sgYSBndWVzcywgdXNlIHRoZSBwYXJ0IHlvdSBhbHJlYWR5IGtub3c6IHRoZSBmbGFnIHN0YXJ0cyB3aXRoIDxjb2RlPkZMQUc8L2NvZGU+LiBGb3IgZWFjaCBsZXR0ZXIsIGtleSA9IGNpcGhlciAmbWludXM7IHBsYWluIChBPTAgJmhlbGxpcDsgWj0yNSkuIFRoZSBrZXkgbGV0dGVycyB5b3UgZ2V0IHNob3VsZCBhcHBlYXIgaW4gdGhlIG5hbWUsIHdoaWNoIHJlcGVhdHMu"
-    }
-   ],
-   "decoys": [],
-   "lesson": "PHA+PHN0cm9uZz5XaGF0IGhhcHBlbmVkOjwvc3Ryb25nPiB0d28gbWlzdGFrZXMuIFRoZSBrZXkgY2FtZSBmcm9tIHB1YmxpYyBpbmZvcm1hdGlvbiAoYSBwZXQncyBuYW1lIG9uCmEgc3RhZmYgcGFnZSksIGFuZCBhdHRhY2tlcnMgcmVzZWFyY2ggdGhlaXIgdGFyZ2V0cyBiZWZvcmUgZ3Vlc3NpbmcuIEFuZCBWaWdlbiZlZ3JhdmU7cmUgcmVwZWF0cwppdHMga2V5LCB3aGljaCBsZWFrcyBwYXR0ZXJuczogYSBmZXcga25vd24gbGV0dGVycyAobGlrZSA8Y29kZT5GTEFHPC9jb2RlPikgZ2l2ZSBhd2F5IGtleSBsZXR0ZXJzLAphbmQgZnJlcXVlbmN5IGFuYWx5c2lzIGNhbiBicmVhayBpdCB3aXRoIG5vIGd1ZXNzaW5nIGF0IGFsbC48L3A+CjxwPjxzdHJvbmc+RGVmZW5kIGl0Ojwvc3Ryb25nPiB1c2UgbG9uZywgcmFuZG9tIHBhc3N3b3JkcyBhbmQga2V5cyBmcm9tIGEgcGFzc3dvcmQgbWFuYWdlciwgbmV2ZXIKbmFtZXMgb3IgYmlydGhkYXlzLCBhbmQgdXNlIG1vZGVybiBlbmNyeXB0aW9uIGluc3RlYWQgb2YgaGlzdG9yaWNhbCBjaXBoZXJzLjwvcD4="
-  },
-  {
-   "id": "static-on-the-beacon",
-   "title": "Static on the Beacon",
-   "category": "crypto",
-   "difficulty": "Medium",
-   "points": 175,
-   "start": false,
-   "skill": "Known-plaintext attack on XOR",
-   "summary": "The radio beacon scrambles every message with XOR. We caught one.",
-   "description": "<p>Pim Gannet runs Fogwhistle's radio beacon. To keep messages private, the beacon XORs every\nmessage with a secret four-letter word, repeated over and over. Last night it sent this\n(bytes written in hexadecimal):</p>\n<pre class=\"cipher\">04 19 0e 1e 39 3e 21 36 35 3b 10 29 2e 34 26 37\n36 30 37 2d 1d 37 3d 3c 23 3e 3c 06 3a 3a 3d 24</pre>\n<p>Pim says it's unbreakable without the key. But you know one thing for sure: like every flag,\nthe message starts with <code>FLAG{</code>.</p>",
-   "guide": [],
-   "links": [
-    {
-     "href": "toolbox.html#tool=text",
-     "label": "Open the Text workbench",
-     "kind": "tool"
-    }
-   ],
-   "hash": "e1a43b0cd4613e5306afcab004f86a2d2b5a7ab3ac1b32ee8879779bd688f9d4",
-   "hints": [
-    {
-     "cost": 10,
-     "text": "WE9SIHVuZG9lcyBpdHNlbGYuIElmIDxjb2RlPmNpcGhlciA9IHBsYWluIFhPUiBrZXk8L2NvZGU+LCB0aGVuIDxjb2RlPmtleSA9IGNpcGhlciBYT1IgcGxhaW48L2NvZGU+Lg=="
-    },
-    {
-     "cost": 15,
-     "text": "WW91IGtub3cgdGhlIGZpcnN0IGZvdXIgbGV0dGVycyBvZiB0aGUgbWVzc2FnZSwgYW5kIHRoZSBrZXkgaXMgZm91ciBsZXR0ZXJzIGxvbmcuIFRoYXQncyBlbm91Z2gu"
-    },
-    {
-     "cost": 20,
-     "text": "SW4gdGhlIFRleHQgd29ya2JlbmNoLCBYT1IgdGhlIG1lc3NhZ2Ugd2l0aCB0aGUga2V5IDxjb2RlPkZMQUc8L2NvZGU+LiBUaGUgZmlyc3QgZm91ciBjaGFyYWN0ZXJzIHRoYXQgY29tZSBvdXQgYXJlIHRoZSByZWFsIGtleS4gTm93IFhPUiB0aGUgbWVzc2FnZSBhZ2FpbiB3aXRoIHRoYXQu"
-    }
-   ],
-   "decoys": [],
-   "lesson": "PHA+PHN0cm9uZz5XaGF0IGhhcHBlbmVkOjwvc3Ryb25nPiBrbm93aW5nIGEgbGl0dGxlIG9mIHRoZSBwbGFpbnRleHQgcmV2ZWFsZWQgdGhlIHJlcGVhdGluZyBrZXkKaW1tZWRpYXRlbHkuIFJlYWwgbWVzc2FnZXMgYXJlIGZ1bGwgb2YgcHJlZGljdGFibGUgYnl0ZXMgKGZpbGUgaGVhZGVycywgZ3JlZXRpbmdzLCBwcm90b2NvbApmaWVsZHMpLCBzbyBrbm93bi1wbGFpbnRleHQgYXR0YWNrcyBhcmUgdmVyeSBwcmFjdGljYWwuPC9wPgo8cD48c3Ryb25nPkRlZmVuZCBpdDo8L3N0cm9uZz4gdXNlIGF1dGhlbnRpY2F0ZWQgZW5jcnlwdGlvbiBzdWNoIGFzIEFFUy1HQ00gb3IgQ2hhQ2hhMjAtUG9seTEzMDUgZnJvbSBhCnRydXN0ZWQgbGlicmFyeSwgbmV2ZXIgcmV1c2UgYSBrZXkgc3RyZWFtLCBhbmQgbmV2ZXIgYnVpbGQgeW91ciBvd24gY2lwaGVyLjwvcD4="
-  },
-  {
-   "id": "postcard",
-   "title": "Postcard from Fogwhistle",
-   "category": "forensics",
-   "difficulty": "Easy",
-   "points": 75,
-   "start": false,
-   "skill": "Looking inside files",
-   "summary": "A cheerful postcard. Some of it doesn't show up on screen.",
-   "description": "<p>The Harbor Authority mails this postcard to visitors. Ezra designed it. It looks perfectly\nnormal, but the file is a little bigger than a picture this size should be.</p>\n<figure class=\"evidence\"><img src=\"files/postcard.png\" width=\"720\" height=\"480\" loading=\"lazy\"\nalt=\"A postcard reading Greetings from Fogwhistle: a red and white lighthouse on rocks, sailboats, gulls and a sunny sky.\"></figure>",
-   "guide": [],
-   "links": [
-    {
-     "href": "files/postcard.png",
-     "label": "Download postcard.png",
-     "kind": "download"
-    },
-    {
-     "href": "toolbox.html#tool=file&src=files/postcard.png",
-     "label": "Open in the File inspector",
-     "kind": "tool"
-    }
-   ],
-   "hash": "216368bc2c53bbab40af4822467392fc3d0389ef143207b8578af21674de72e8",
-   "hints": [
-    {
-     "cost": 5,
-     "text": "SW1hZ2Ugdmlld2VycyBvbmx5IHNob3cgdGhlIHBpeGVscy4gQSBmaWxlIGlzIGp1c3QgYnl0ZXMsIGFuZCB5b3UgY2FuIGxvb2sgYXQgdGhvc2UgZGlyZWN0bHku"
-    },
-    {
-     "cost": 8,
-     "text": "T3BlbiBpdCBpbiB0aGUgVG9vbGJveCdzIEZpbGUgaW5zcGVjdG9yLCB3aGljaCBsaXN0cyB0aGUgcGllY2VzIGEgUE5HIGlzIG1hZGUgb2YgYW5kIGFueSByZWFkYWJsZSB0ZXh0IGluc2lkZS4="
-    },
-    {
-     "cost": 10,
-     "text": "RXZlcnkgUE5HIGVuZHMgd2l0aCBhIHBpZWNlIGNhbGxlZCA8Y29kZT5JRU5EPC9jb2RlPiwgYW5kIGltYWdlIHZpZXdlcnMgc3RvcCByZWFkaW5nIHRoZXJlLiBXaGF0IGNvbWVzIGFmdGVyIGl0Pw=="
-    }
-   ],
-   "decoys": [],
-   "lesson": "PHA+PHN0cm9uZz5XaGF0IGhhcHBlbmVkOjwvc3Ryb25nPiBtYW55IGZpbGUgZm9ybWF0cyBtYXJrIHRoZWlyIG93biBlbmQsIGFuZCBwcm9ncmFtcyBpZ25vcmUgYW55dGhpbmcKYWZ0ZXIgaXQsIHNvIGEgZmlsZSBjYW4gcXVpZXRseSBjYXJyeSBleHRyYSBkYXRhOiBoaWRkZW4gbm90ZXMsIG9yIGV2ZW4gYSB3aG9sZSBzZWNvbmQgZmlsZS48L3A+CjxwPjxzdHJvbmc+RGVmZW5kIGl0Ojwvc3Ryb25nPiBjaGVjayB1cGxvYWRlZCBmaWxlcyBmb3IgdHJhaWxpbmcgZGF0YSwgYW5kIHJlLWVuY29kZSBpbWFnZXMgb24gdGhlCnNlcnZlciwgd2hpY2ggdGhyb3dzIGF3YXkgYW55dGhpbmcgZXh0cmEgKGFuZCB0aGUgbWV0YWRhdGEpLiBTdHJpcCBtZXRhZGF0YSBzdWNoIGFzIEdQUyBsb2NhdGlvbgpmcm9tIHBob3RvcyBiZWZvcmUgeW91IHB1Ymxpc2ggdGhlbS48L3A+"
   },
   {
    "id": "lighthouse-at-dusk",
@@ -408,7 +371,87 @@ window.FOGWHISTLE = {
     }
    ],
    "decoys": [],
+   "story": "T2RhbHlzIGlzIGRlbGlnaHRlZDogaW4gYWxsIHRoaXMgdGltZSwgbm9ib2R5IGVsc2UgaGFkIGxvb2tlZCBjbG9zZWx5IGVub3VnaCBhdCB0aGUgcGFpbnRpbmcuIEl0IHN0YXlzIG9uIHRoZSB3YWxsLCB3aXRoIGEgc21hbGwgYnJhc3MgcGxhcXVlLg==",
    "lesson": "PHA+PHN0cm9uZz5XaGF0IGhhcHBlbmVkOjwvc3Ryb25nPiBoaWRpbmcgZGF0YSBpbiB0aGUgbGVhc3Qgc2lnbmlmaWNhbnQgYml0cyBvZiBwaXhlbHMgaXMgY2FsbGVkCjxlbT5zdGVnYW5vZ3JhcGh5PC9lbT4uIEVhY2ggY2hhbmdlIGlzIGludmlzaWJsZSwgYnV0IHRvZ2V0aGVyIHRoZXkgaG9sZCBhIGxvdDogdGhpcyBwaWN0dXJlIGhhcwpyb29tIGZvciAzMiwwMDAgY2hhcmFjdGVycy4gSXQgaXMgdXNlZCBmb3Igd2F0ZXJtYXJrcywgYW5kIGZvciBzbmVha2luZyBkYXRhIHBhc3QgZmlsdGVycy48L3A+CjxwPjxzdHJvbmc+RGVmZW5kIGl0Ojwvc3Ryb25nPiByZS1lbmNvZGluZywgcmVzaXppbmcgb3IgY29tcHJlc3NpbmcgaW1hZ2VzIGRlc3Ryb3lzIExTQiBwYXlsb2FkcywgYW5kCnNlY3VyaXR5IHRvb2xzIHVzZSBzdGF0aXN0aWNzIHRvIG5vdGljZSB3aGVuIHRoZSBsb3dlc3QgYml0cyBsb29rIHRvbyByYW5kb20gdG8gYmUgYSBwaG90by48L3A+"
+  },
+  {
+   "id": "keepers-journal",
+   "title": "The Keeper's Journal",
+   "category": "crypto",
+   "difficulty": "Medium",
+   "points": 150,
+   "start": false,
+   "skill": "Vigenère and known plaintext",
+   "summary": "The lighthouse keeper writes her journal in code. The key isn't hard to find.",
+   "description": "<p>Odalys Wick, Fogwhistle's lighthouse keeper, writes her journal with a <em>Vigen&egrave;re\ncipher</em>: each letter is shifted by a different amount, following a secret keyword that\nrepeats. She says the keyword is <q>a name I could never forget</q>.</p>\n<pre class=\"cipher\">Levcet&#x27;d npuiaan, elf ffhrvpioty bf Pzzfmsrr.\n\nVsi ttfem kd kftkvni hsssv. Ghg qshhfen mpiqs jbupomog fa\nivd sxn rad vsi madc fntgleird vhmde rstgc qjdevgje.\nWpmvoofj lbs srep asliet atzyod kue ueegf gbrvlp bgrvn.\n\nK hvjtv ghkd npuiaan tr dour sq avziet eapw daeaov cibd zg.\nNqei uo jrlh: QPBG{grtu_xele_gbot_aetsnbrfd}\n\nEmsf: phcykf mp coteem prfsyzve. Brencnpf srls ke mt fre\ntqz ibsp go ifits.</pre>",
+   "guide": [],
+   "links": [
+    {
+     "href": "harbor/",
+     "label": "Open the Harbor Authority website",
+     "kind": "site"
+    },
+    {
+     "href": "toolbox.html#tool=text",
+     "label": "Open the Text workbench",
+     "kind": "tool"
+    }
+   ],
+   "hash": "6cf74a947888cb07a172625a425b86b6ee85e7f8c900f5e2ff8b83f982291c26",
+   "hints": [
+    {
+     "cost": 10,
+     "text": "UGVvcGxlIG9mdGVuIHBpY2sga2V5cyBhbmQgcGFzc3dvcmRzIGZyb20gdGhlaXIgb3duIGxpdmVzLiBXaGVyZSBjb3VsZCB5b3UgcmVhZCBhYm91dCBPZGFseXM/"
+    },
+    {
+     "cost": 15,
+     "text": "VGhlIEhhcmJvciBBdXRob3JpdHkncyA8Yj5zdGFmZiBwYWdlPC9iPiBzYXlzIHdobyBzaGUgbGl2ZXMgd2l0aC4gVHJ5IHRoYXQgbmFtZSBpbiB0aGUgVGV4dCB3b3JrYmVuY2gncyBWaWdlbiZlZ3JhdmU7cmUgYm94Lg=="
+    },
+    {
+     "cost": 20,
+     "text": "VG8gY2hlY2sgYSBndWVzcywgdXNlIHRoZSBwYXJ0IHlvdSBhbHJlYWR5IGtub3c6IHRoZSBmbGFnIHN0YXJ0cyB3aXRoIDxjb2RlPkZMQUc8L2NvZGU+LiBGb3IgZWFjaCBsZXR0ZXIsIGtleSA9IGNpcGhlciAmbWludXM7IHBsYWluIChBPTAgJmhlbGxpcDsgWj0yNSkuIFRoZSBrZXkgbGV0dGVycyB5b3UgZ2V0IHNob3VsZCBhcHBlYXIgaW4gdGhlIG5hbWUsIHdoaWNoIHJlcGVhdHMu"
+    }
+   ],
+   "decoys": [],
+   "story": "T2RhbHlzIGNoYW5nZXMgaGVyIGtleXdvcmQgdG8gc29tZXRoaW5nIGxvbmcgYW5kIHJhbmRvbS4gVGhlIGNhdCBpdCB3YXMgbmFtZWQgYWZ0ZXIgZG9lcyBub3Qgc2VlbSB0byBtaW5kLg==",
+   "lesson": "PHA+PHN0cm9uZz5XaGF0IGhhcHBlbmVkOjwvc3Ryb25nPiB0d28gbWlzdGFrZXMuIFRoZSBrZXkgY2FtZSBmcm9tIHB1YmxpYyBpbmZvcm1hdGlvbiAoYSBwZXQncyBuYW1lIG9uCmEgc3RhZmYgcGFnZSksIGFuZCBhdHRhY2tlcnMgcmVzZWFyY2ggdGhlaXIgdGFyZ2V0cyBiZWZvcmUgZ3Vlc3NpbmcuIEFuZCBWaWdlbiZlZ3JhdmU7cmUgcmVwZWF0cwppdHMga2V5LCB3aGljaCBsZWFrcyBwYXR0ZXJuczogYSBmZXcga25vd24gbGV0dGVycyAobGlrZSA8Y29kZT5GTEFHPC9jb2RlPikgZ2l2ZSBhd2F5IGtleSBsZXR0ZXJzLAphbmQgZnJlcXVlbmN5IGFuYWx5c2lzIGNhbiBicmVhayBpdCB3aXRoIG5vIGd1ZXNzaW5nIGF0IGFsbC48L3A+CjxwPjxzdHJvbmc+RGVmZW5kIGl0Ojwvc3Ryb25nPiB1c2UgbG9uZywgcmFuZG9tIHBhc3N3b3JkcyBhbmQga2V5cyBmcm9tIGEgcGFzc3dvcmQgbWFuYWdlciwgbmV2ZXIKbmFtZXMgb3IgYmlydGhkYXlzLCBhbmQgdXNlIG1vZGVybiBlbmNyeXB0aW9uIGluc3RlYWQgb2YgaGlzdG9yaWNhbCBjaXBoZXJzLjwvcD4="
+  },
+  {
+   "id": "static-on-the-beacon",
+   "title": "Static on the Beacon",
+   "category": "crypto",
+   "difficulty": "Medium",
+   "points": 175,
+   "start": false,
+   "skill": "Known-plaintext attack on XOR",
+   "summary": "The radio beacon scrambles every message with XOR. We caught one.",
+   "description": "<p>Pim Gannet runs Fogwhistle's radio beacon. To keep messages private, the beacon XORs every\nmessage with a secret four-letter word, repeated over and over. Last night it sent this\n(bytes written in hexadecimal):</p>\n<pre class=\"cipher\">04 19 0e 1e 39 3e 21 36 35 3b 10 29 2e 34 26 37\n36 30 37 2d 1d 37 3d 3c 23 3e 3c 06 3a 3a 3d 24</pre>\n<p>Pim says it's unbreakable without the key. But you know one thing for sure: like every flag,\nthe message starts with <code>FLAG{</code>.</p>",
+   "guide": [],
+   "links": [
+    {
+     "href": "toolbox.html#tool=text",
+     "label": "Open the Text workbench",
+     "kind": "tool"
+    }
+   ],
+   "hash": "e1a43b0cd4613e5306afcab004f86a2d2b5a7ab3ac1b32ee8879779bd688f9d4",
+   "hints": [
+    {
+     "cost": 10,
+     "text": "WE9SIHVuZG9lcyBpdHNlbGYuIElmIDxjb2RlPmNpcGhlciA9IHBsYWluIFhPUiBrZXk8L2NvZGU+LCB0aGVuIDxjb2RlPmtleSA9IGNpcGhlciBYT1IgcGxhaW48L2NvZGU+Lg=="
+    },
+    {
+     "cost": 15,
+     "text": "WW91IGtub3cgdGhlIGZpcnN0IGZvdXIgbGV0dGVycyBvZiB0aGUgbWVzc2FnZSwgYW5kIHRoZSBrZXkgaXMgZm91ciBsZXR0ZXJzIGxvbmcuIFRoYXQncyBlbm91Z2gu"
+    },
+    {
+     "cost": 20,
+     "text": "SW4gdGhlIFRleHQgd29ya2JlbmNoLCBYT1IgdGhlIG1lc3NhZ2Ugd2l0aCB0aGUga2V5IDxjb2RlPkZMQUc8L2NvZGU+LiBUaGUgZmlyc3QgZm91ciBjaGFyYWN0ZXJzIHRoYXQgY29tZSBvdXQgYXJlIHRoZSByZWFsIGtleS4gTm93IFhPUiB0aGUgbWVzc2FnZSBhZ2FpbiB3aXRoIHRoYXQu"
+    }
+   ],
+   "decoys": [],
+   "story": "UGltIHN0YXJlcyBhdCB0aGUgZm91ciBsZXR0ZXJzIHlvdSB3cm90ZSBkb3duLCB0aGVuIHVucGx1Z3MgdGhlIHNjcmFtYmxlci4gVGhlIGJlYWNvbiBnZXRzIHByb3BlciBlbmNyeXB0aW9uIGJlZm9yZSBuaWdodGZhbGwu",
+   "lesson": "PHA+PHN0cm9uZz5XaGF0IGhhcHBlbmVkOjwvc3Ryb25nPiBrbm93aW5nIGEgbGl0dGxlIG9mIHRoZSBwbGFpbnRleHQgcmV2ZWFsZWQgdGhlIHJlcGVhdGluZyBrZXkKaW1tZWRpYXRlbHkuIFJlYWwgbWVzc2FnZXMgYXJlIGZ1bGwgb2YgcHJlZGljdGFibGUgYnl0ZXMgKGZpbGUgaGVhZGVycywgZ3JlZXRpbmdzLCBwcm90b2NvbApmaWVsZHMpLCBzbyBrbm93bi1wbGFpbnRleHQgYXR0YWNrcyBhcmUgdmVyeSBwcmFjdGljYWwuPC9wPgo8cD48c3Ryb25nPkRlZmVuZCBpdDo8L3N0cm9uZz4gdXNlIGF1dGhlbnRpY2F0ZWQgZW5jcnlwdGlvbiBzdWNoIGFzIEFFUy1HQ00gb3IgQ2hhQ2hhMjAtUG9seTEzMDUgZnJvbSBhCnRydXN0ZWQgbGlicmFyeSwgbmV2ZXIgcmV1c2UgYSBrZXkgc3RyZWFtLCBhbmQgbmV2ZXIgYnVpbGQgeW91ciBvd24gY2lwaGVyLjwvcD4="
   },
   {
    "id": "storm-night",
@@ -449,13 +492,14 @@ window.FOGWHISTLE = {
     }
    ],
    "decoys": [],
+   "story": "WW91IGhhbmQgdGhlIGNvdW5jaWwgYSB0aW1lbGluZTogdGhlIGd1ZXNzaW5nLCB0aGUgd2F5IGluLCB0aGUgYWNjb3VudCBsZWZ0IGJlaGluZC4gVGhlIGFjY291bnQgaXMgY2xvc2VkLCBhbmQgdGhlIHBvcnRhbCBub3cgbG9ja3Mgb3V0IGFueW9uZSB3aG8gZ3Vlc3NlcyB0b28gb2Z0ZW4u",
    "lesson": "PHA+PHN0cm9uZz5XaGF0IGhhcHBlbmVkOjwvc3Ryb25nPiBodW5kcmVkcyBvZiBmYWlsZWQgbG9naW5zIGZyb20gb25lIGFkZHJlc3MsIHRoZW4gYSBzdWNjZXNzLCBpcyBhCmNsYXNzaWMgcGFzc3dvcmQtZ3Vlc3NpbmcgKDxlbT5icnV0ZS1mb3JjZTwvZW0+KSBhdHRhY2suIFRoZW4gdGhlIGxvZyBpdHNlbGYgbGVha2VkIGEgc2VjcmV0OgpkZWJ1ZyBsb2dnaW5nLCBzd2l0Y2hlZCBvbiBlYXJsaWVyIHRoYXQgZXZlbmluZyBhbmQgbmV2ZXIgc3dpdGNoZWQgb2ZmLCByZWNvcmRlZCBhIHBhc3N3b3JkLjwvcD4KPHA+PHN0cm9uZz5EZWZlbmQgaXQ6PC9zdHJvbmc+IHJhdGUtbGltaXQgYW5kIGxvY2sgb3V0IHJlcGVhdGVkIGZhaWx1cmVzLCB1c2UgbXVsdGktZmFjdG9yCmF1dGhlbnRpY2F0aW9uLCBhbmQgYWxlcnQgb24gdW51c3VhbCBsb2dpbiBwYXR0ZXJucy4gTmV2ZXIgd3JpdGUgcGFzc3dvcmRzIG9yIHRva2VucyB0byBsb2dzLAphbmQgdHVybiBkZWJ1ZyBsb2dnaW5nIG9mZiBpbiBwcm9kdWN0aW9uLjwvcD4="
   },
   {
    "id": "foghorn-override",
    "title": "Foghorn Override",
    "category": "reversing",
-   "difficulty": "Medium",
+   "difficulty": "Hard",
    "points": 200,
    "start": false,
    "skill": "Reverse engineering JavaScript",
@@ -495,6 +539,7 @@ window.FOGWHISTLE = {
      "message": "VGhhdCdzIHRoZSBjb2RlIGZyb20gdGhlIHJldGlyZWQgdjEgZnVuY3Rpb24uIE5vdGljZSB0aGF0IG5vdGhpbmcgZXZlciBjYWxscyBpdDogdGhlIHBhbmVsIHVzZXMgPGNvZGU+Zm9naG9ybkNoZWNrPC9jb2RlPi4gUmVhZCB3aGF0IHRoZSByZWFsIGNoZWNrIGRvZXMu"
     }
    ],
+   "story": "VGhlIGhvcm4gc291bmRzIG9uY2UsIGxvbmcgYW5kIGxvdywgYmVjYXVzZSB5b3UgdG9sZCBpdCB0by4gVGhlbiBFenJhIG1vdmVzIHRoZSBjb2RlIGNoZWNrIHNvbWV3aGVyZSBzYWZlciwgYW5kIHRoZSB3aG9sZSB0b3duIGhlYXJzIHRoZSBkaWZmZXJlbmNlOiBzaWxlbmNlLCBleGFjdGx5IHdoZW4gdGhlcmUgc2hvdWxkIGJlLg==",
    "lesson": "PHA+PHN0cm9uZz5XaGF0IGhhcHBlbmVkOjwvc3Ryb25nPiBvYmZ1c2NhdGlvbiBtYWtlcyBjb2RlIHRlZGlvdXMgdG8gcmVhZCwgbmV2ZXIgc2VjcmV0LiBDb2RlIHRoYXQKcnVucyBvbiBzb21lb25lIGVsc2UncyBjb21wdXRlciBjYW4gYmUgcHJldHR5LXByaW50ZWQsIHBhdXNlZCBpbiBhIGRlYnVnZ2VyLCBhbmQgcnVuIGJhY2t3YXJkcy48L3A+CjxwPjxzdHJvbmc+RGVmZW5kIGl0Ojwvc3Ryb25nPiBrZWVwIHNlY3JldHMgYW5kIGltcG9ydGFudCBjaGVja3Mgb24gdGhlIHNlcnZlciwgYW5kIHRyZWF0IGV2ZXJ5dGhpbmcKeW91IHNoaXAgdG8gdXNlcnMgKEphdmFTY3JpcHQsIGFwcHMsIGdhbWUgY2xpZW50cykgYXMgcHVibGljLjwvcD4="
   }
  ]

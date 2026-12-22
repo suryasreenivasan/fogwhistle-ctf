@@ -802,7 +802,7 @@ and turn debug logging off in production.</p>""",
         ),
         # ------------------------------------------------------------------ reversing
         dict(
-            id="foghorn-override", title="Foghorn Override", category="reversing", difficulty="Medium", points=200,
+            id="foghorn-override", title="Foghorn Override", category="reversing", difficulty="Hard", points=200,
             skill="Reverse engineering JavaScript",
             summary="The foghorn has a manual override. The code check runs in your browser.",
             description="""
@@ -833,6 +833,42 @@ runs on someone else's computer can be pretty-printed, paused in a debugger, and
 you ship to users (JavaScript, apps, game clients) as public.</p>""",
         ),
     ]
+
+
+# The story: three chapters, in the order the board recommends. Every log entry has to make sense
+# whatever order the player solves things in.
+CHAPTERS = [
+    ("First Light", "Small leaks around the harbor. A gentle start: no tools to install, nothing to know first.",
+     ["under-the-hull", "message-in-a-bottle", "no-robots-allowed", "postcard", "barnacles"]),
+    ("Behind the Counter", "The harbor's staff trust their locks, their pictures and their diaries a little too much.",
+     ["staff-only", "promotion", "lighthouse-at-dusk", "keepers-journal"]),
+    ("The Long Storm", "Radio static, a break-in, and the foghorn itself. The hardest puzzles in town.",
+     ["static-on-the-beacon", "storm-night", "foghorn-override"]),
+]
+
+STORY = {
+    "under-the-hull": "Ezra goes pink, deletes the note, and then quietly checks every other page. Twice. Harbor website: one leak fewer.",
+    "message-in-a-bottle": "Nell laughs out loud: customs has been scrambling its notes the very same way for years. The code wheel goes into the town museum.",
+    "no-robots-allowed": "The Harbormaster reads your report in silence, then asks for a real lock on that page. The sign saying “please don't look” comes down.",
+    "postcard": "Four hundred postcards go back to the printer. The new ones are smaller, and contain only a postcard.",
+    "barnacles": "Customs crosses out “encrypted four times” and writes “wrapped four times”. Nell orders some actual encryption.",
+    "staff-only": "The password check moves off the login page and onto the server, where visitors can't read it. Ezra also picks a better password.",
+    "promotion": "For one afternoon you were Harbormaster. The real one asks for the hat back, and has the server decide who's who from now on.",
+    "lighthouse-at-dusk": "Odalys is delighted: in all this time, nobody else had looked closely enough at the painting. It stays on the wall, with a small brass plaque.",
+    "keepers-journal": "Odalys changes her keyword to something long and random. The cat it was named after does not seem to mind.",
+    "static-on-the-beacon": "Pim stares at the four letters you wrote down, then unplugs the scrambler. The beacon gets proper encryption before nightfall.",
+    "storm-night": "You hand the council a timeline: the guessing, the way in, the account left behind. The account is closed, and the portal now locks out anyone who guesses too often.",
+    "foghorn-override": "The horn sounds once, long and low, because you told it to. Then Ezra moves the code check somewhere safer, and the whole town hears the difference: silence, exactly when there should be.",
+}
+
+FINALE = """
+<p>The first real storm of winter comes in just after midnight. The harbor lights stay on. The
+beacon talks only to the boats it should. Somebody, somewhere out in the dark, tries the old doors
+one after another, and finds every one of them shut.</p>
+<p>In the morning there's a parcel on your desk: a brass whistle, a postcard (you check; it's only
+a postcard) and a note signed by Ezra, Nell, Pim, Odalys and the Harbormaster.</p>
+<blockquote>You found everything we'd missed, and then you showed us how to fix it. That second part
+is what makes a keeper. The light is yours.</blockquote>"""
 
 
 def main():
@@ -868,7 +904,12 @@ def main():
 
     challenges = build_challenges(gen)
     assert [c["id"] for c in challenges] == list(FLAGS), "every flag needs exactly one challenge"
-    data = {"version": 1, "categories": ["web", "crypto", "forensics", "reversing"], "challenges": []}
+    order = [cid for _, _, ids in CHAPTERS for cid in ids]
+    assert sorted(order) == sorted(FLAGS) == sorted(STORY), "every challenge needs a chapter and a log entry"
+    challenges.sort(key=lambda c: order.index(c["id"]))
+    data = {"version": 1, "finale": b64(FINALE.strip()),
+            "chapters": [{"title": t, "intro": i, "ids": ids} for t, i, ids in CHAPTERS],
+            "categories": ["web", "crypto", "forensics", "reversing"], "challenges": []}
     for c in challenges:
         data["challenges"].append({
             "id": c["id"], "title": c["title"], "category": c["category"], "difficulty": c["difficulty"],
@@ -878,6 +919,7 @@ def main():
             "hash": sha256(FLAGS[c["id"]]),
             "hints": [{"cost": cost, "text": b64(text)} for cost, text in c["hints"]],
             "decoys": [{"hash": sha256(flag), "message": b64(msg)} for flag, msg in c.get("decoys", [])],
+            "story": b64(STORY[c["id"]]),
             "lesson": b64(c["lesson"].strip()),
         })
     header = (

@@ -20,7 +20,7 @@ No accounts, no installs, no server. Everything, including checking your answers
 
 ## The challenges
 
-Twelve original puzzles in four categories, from "five minutes" to "get a cup of tea". Start anywhere; the easy ones are a good warm-up.
+Twelve original puzzles in four categories, from "five minutes" to "get a cup of tea". They tell one story in three chapters, from a guided first flag to the foghorn itself, but you can start anywhere.
 
 | Challenge | Category | Difficulty | Points | The setup |
 |---|---|---|---:|---|
@@ -35,7 +35,7 @@ Twelve original puzzles in four categories, from "five minutes" to "get a cup of
 | Postcard from Fogwhistle | Forensics | Easy | 75 | A cheerful postcard. Some of it doesn't show up on screen. |
 | Lighthouse at Dusk | Forensics | Medium | 150 | A painting of the lighthouse. One color is hiding something in plain sight. |
 | Storm Night | Forensics | Medium | 150 | Someone got into the staff portal during the storm. The logs saw everything. |
-| Foghorn Override | Reversing | Medium | 200 | The foghorn has a manual override. The code check runs in your browser. |
+| Foghorn Override | Reversing | Hard | 200 | The foghorn has a manual override. The code check runs in your browser. |
 
 1375 points in total.
 
@@ -43,8 +43,9 @@ Twelve original puzzles in four categories, from "five minutes" to "get a cup of
 
 ## How it plays
 
-- **Hints cost points.** Each challenge has two or three hints. A hint's cost comes off that challenge's reward, and only when you solve it, so peeking never sends your score below zero. Once you've solved a challenge its hints are free.
+- **Hints cost points.** Hints build up: the first is a nudge, and each later one says a bit more. A hint's cost comes off that challenge's reward, and only when you solve it, so peeking never sends your score below zero. Once you've solved a challenge its hints are free.
 - **Every solve teaches something.** A "What this teaches" note explains what went wrong and how real systems defend against it.
+- **Every solve moves the story.** A harbor log entry shows what your find changed in town, and there's an ending for capturing all twelve.
 - **Your progress stays on your device.** Score, rank and hints are saved in your browser's local storage. There's a reset button if you want to start over.
 - **Ranks** go from Landlubber to Keeper of the Light.
 - **Helpful mistakes.** Submit a real flag in the wrong place and the board tells you where it belongs; submit a decoy and it tells you why it's a decoy.
@@ -53,12 +54,13 @@ Twelve original puzzles in four categories, from "five minutes" to "get a cup of
 
 ### The Toolbox
 
-You don't need to install anything. The Toolbox has four small tools that run in your browser and show their work one step at a time:
+You don't need to install anything. The Toolbox has five small tools that run in your browser and show their work one step at a time:
 
 - **Text workbench:** base64, hex, binary, URL encoding, reversing, Caesar (with "try all shifts"), Vigenère and XOR, with "use output as input" for peeling layers.
 - **Log explorer:** filter a log by words (or a regex), then count lines by IP address, user, action or minute.
 - **File inspector:** file type, PNG chunk list, readable-text runs (like `strings`) and a hex view.
 - **Image lab:** view any bit plane of any color channel, and extract hidden bits.
+- **Pocket DevTools:** read the source of Fogwhistle's pages and edit the staff portal's saved data, for phones without developer tools.
 
 ![The Image lab showing a painting next to one of its bit planes](docs/screenshots/toolbox.png)
 
@@ -109,7 +111,7 @@ The `dev/` folder contains the answers, so don't open it before you've played.
 
 - `dev/build.py` knows every flag and generates the challenge files, the images, the log, the obfuscated scripts and `js/challenges.js` from them. It needs [Pillow](https://pypi.org/project/pillow/) for the images.
 - `dev/solve.py` solves all twelve challenges using **only the files the site publishes** (it never reads `build.py`), checks every answer against the site's SHA-256 hashes, and checks that no flag appears in plain text anywhere it shouldn't. Standard library only.
-- `dev/e2e_test.py` serves the site, drives a headless Microsoft Edge or Google Chrome through every challenge, the in-world pages and all four Toolbox tools, checks for JavaScript errors, and (with `--screenshots`) takes the screenshots in this README. Standard library only.
+- `dev/e2e_test.py` serves the site, drives a headless Microsoft Edge or Google Chrome through every challenge, the in-world pages and all five Toolbox tools, checks for JavaScript errors, and (with `--screenshots`) takes the screenshots in this README. Standard library only.
 
 ```
 python dev/solve.py
