@@ -103,7 +103,6 @@ Then open <http://127.0.0.1:8000/>. Any static web server works, but `serve.py` 
 | `files/` | Challenge files: the postcard, the painting and the server log. |
 | `serve.py` | A tiny local web server for playing offline. |
 | `dev/` | **Spoilers.** The generator, the solver and the browser tests (see below). |
-| `SPOILERS.md` | **Spoilers.** Full solutions. |
 
 ## For developers (spoilers inside!)
 
@@ -125,9 +124,9 @@ Tested with Python 3.10.
 
 The site is static with no build step. In the repository's **Settings → Pages**, choose **Deploy from a branch**, branch `main`, folder `/ (root)`. The `.nojekyll` file tells Pages to serve the files as they are.
 
-## Solutions
+## Stuck?
 
-Stuck, or finished and curious? Full write-ups are in [SPOILERS.md](SPOILERS.md). Try the hints first!
+Every challenge has hints. Reveal them one at a time, or try a different challenge and come back later.
 
 ## License
 
